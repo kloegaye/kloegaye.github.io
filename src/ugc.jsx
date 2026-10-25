@@ -48,21 +48,22 @@ function Hero() {
       <div style={CONTAINER}>
         <div className="kgp-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.25fr 0.9fr', gap: 'clamp(2rem,5vw,5rem)', alignItems: 'center', paddingBottom: 'clamp(2rem,5vw,4.5rem)' }}>
           <div>
-            <Kicker rule>UGC &middot; Short-form video that sells</Kicker>
+            <Kicker rule>Social media Social media management &middot; UGC &middot; Paid adsmiddot; UGC Social media management &middot; UGC &middot; Paid adsmiddot; Paid ads</Kicker>
             <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 0.98, fontSize: 'clamp(3rem, 7vw, 6rem)', margin: '22px 0 0' }}>
-              Ads that don&rsquo;t<br /><em style={{ fontStyle: 'italic', fontWeight: 500, color: 'var(--accent)' }}>feel</em> like ads.
+              Social that actually<br /><em style={{ fontStyle: 'italic', fontWeight: 500, color: 'var(--accent)' }}>feels</em> social.
             </h1>
             <p style={{ fontSize: 'clamp(1.05rem,1.5vw,1.25rem)', lineHeight: 1.6, color: 'var(--text-muted)', maxWidth: '46ch', marginTop: 26 }}>
-              I&rsquo;m Kloe, an on-camera UGC creator and content strategist. I write, shoot
-              and edit native-feeling short-form video that stops the scroll and drives real
-              purchases. Then I test my way to the winners.
+              I&rsquo;m Kloe, a full-service social media manager and on-camera creator. I run
+              your socials end to end: strategy, content calendars, scripting, shooting, editing,
+              posting, community and paid ads. Native-feeling content that grows your audience
+              and drives real purchases.
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 34, flexWrap: 'wrap' }}>
               <Button size="lg" arrow href="#reels">Watch the reels</Button>
               <Button variant="ghost" arrow href="#results">See the numbers</Button>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 32 }}>
-              <Badge variant="success" dot>Open to UGC briefs</Badge>
+              <Badge variant="success" dot>Open to new clients</Badge>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.08em', color: 'var(--text-faint)', textTransform: 'uppercase' }}>Chiang Mai, Thailand &middot; Remote</span>
             </div>
           </div>
