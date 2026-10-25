@@ -48,7 +48,7 @@ function Hero() {
       <div style={CONTAINER}>
         <div className="kgp-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.25fr 0.9fr', gap: 'clamp(2rem,5vw,5rem)', alignItems: 'center', paddingBottom: 'clamp(2rem,5vw,4.5rem)' }}>
           <div>
-            <Kicker rule>Social media Social media management &middot; UGC &middot; Paid adsmiddot; UGC Social media management &middot; UGC &middot; Paid adsmiddot; Paid ads</Kicker>
+            <Kicker rule>Social media management &middot; UGC</Kicker>
             <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 0.98, fontSize: 'clamp(3rem, 7vw, 6rem)', margin: '22px 0 0' }}>
               Social that actually<br /><em style={{ fontStyle: 'italic', fontWeight: 500, color: 'var(--accent)' }}>feels</em> social.
             </h1>
