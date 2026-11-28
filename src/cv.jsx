@@ -22,7 +22,6 @@ const SKILLS = [
 const EXPERIENCE = [
   {
     org: 'Ling', orgNote: 'Language-learning app',
-    lede: 'Promoted twice in two years, from content creator to team lead.',
     roles: [
       { title: 'Social Media Team Lead, Organic Content', dates: 'March 2026 – Present', points: [
         'Own the organic strategy across Facebook, Instagram, YouTube, Threads and Spotify, covering 6+ brand profiles.',
@@ -129,9 +128,8 @@ function CV() {
         <Block label="About me">
           <p className="cv-lede">
             Social media lead with 6 years of experience across a global humanitarian organisation (ICRC),
-            a language-learning app start-up (Ling) and agency clients in Australia and Singapore. Promoted
-            twice in two years at Ling, now leading organic strategy across five platforms and a team of three
-            creators. Generated multiple six-figures in revenue (in USD) through Meta Ads creatives and wrote
+            a language-learning app start-up (Ling) and agency clients in Australia and Singapore. Now leading
+            organic strategy at Ling across five platforms and a team of three creators. Generated multiple six-figures in revenue (in USD) through Meta Ads creatives and wrote
             the ICRC&rsquo;s global social media branding guidelines. Works on camera and behind it, with
             hands-on skills in video, SEO, App Store Optimization and analytics.
           </p>

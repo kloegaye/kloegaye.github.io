@@ -233,7 +233,6 @@ const SERVICES = [
   { title: 'Teams & schedules',
     body: 'Hiring, training and managing freelancers and the production schedule.',
     wins: [
-      'Promoted twice in two years at Ling, from content creator to team lead.',
       'Lead a team of three freelance creators producing content for every Ling profile.',
       'Trained the ICRC’s Global Communications staff in social media video and graphics.',
     ],

@@ -187,8 +187,8 @@ function About() {
               brands, from the ICRC&rsquo;s global channels to small businesses in Australia and
               consumer brands in Singapore. It started with broadcast training at CNN Philippines,
               and I&rsquo;ve loved telling stories on camera ever since.</p>
-            <p>Today I&rsquo;m at Ling, a language-learning app. I joined as a content creator, was
-              promoted twice in two years, and now run our YouTube, Facebook and Instagram, lead a
+            <p>Today I&rsquo;m at Ling, a language-learning app. I joined as a content creator and
+              now run our YouTube, Facebook and Instagram, lead a
               team of three creators, and produce the Tagalog Tea Time podcast. The video ads
               I&rsquo;ve made have brought in multiple six figures in revenue.</p>
           </div>
