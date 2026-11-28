@@ -177,18 +177,22 @@ function ReelTile({ r }) {
 /* Two staggered columns (items alternate left/right), single column on phones */
 /* `heights` (optional): each item's height relative to its width, so items
  * go into whichever column is shorter and the two stay level. */
-function Masonry({ children, heights }) {
+function Masonry({ children, heights, columns = 3 }) {
   const items = React.Children.toArray(children);
-  const cols = [[], []];
-  const total = [0, 0.15]; // right column starts slightly lower, staggered
+  const cols = Array.from({ length: columns }, () => []);
+  // Starting heights: the 2nd column is pushed down by CSS for a staggered
+  // look (~0.16 of a tile width); every later column starts a hair lower
+  // still, so the first row still reads left to right in list order.
+  const total = cols.map((_, i) => (i === 0 ? 0 : 0.16 + (i - 1) * 0.01));
   items.forEach((it, i) => {
-    const c = heights ? (total[0] <= total[1] ? 0 : 1) : i % 2;
+    let c = i % columns;
+    if (heights) c = total.indexOf(Math.min(...total)); // shortest column first
     cols[c].push(it);
-    total[c] += (heights ? heights[i] : 1) + 0.12; // + caption and gap
+    total[c] += (heights ? heights[i] : 1) + 0.15; // + caption and gap
   });
   return (
     <>
-      <div className="h-masonry">
+      <div className={`h-masonry h-masonry--${columns}`}>
         {cols.map((c, i) => <div key={i} className="h-masonry__col">{c}</div>)}
       </div>
       <div className="h-stack">{items}</div>

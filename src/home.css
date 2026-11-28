@@ -152,8 +152,9 @@ body::before {
 .h-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .h-masonry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--h-gap); align-items: start; }
-.h-masonry__col { display: grid; gap: 32px; }
-.h-masonry__col:nth-child(2) { padding-top: 64px; }
+.h-masonry--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.h-masonry__col { display: grid; gap: 28px; }
+.h-masonry__col:nth-child(2) { padding-top: 48px; }
 .h-stack { display: none; }
 
 .h-wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--h-gap); align-items: center; margin-top: 32px; }
@@ -425,5 +426,5 @@ a.h-tile:hover .h-media img,
 }
 .h-meta--after { margin-top: 40px; }
 
-/* keep work tiles a comfortable size (not full content width) */
-.h-masonry, .h-stack { max-width: 760px; }
+/* phones: one column, kept to a comfortable size */
+.h-stack { max-width: 560px; }
