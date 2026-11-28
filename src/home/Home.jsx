@@ -257,7 +257,7 @@ function Nav() {
 function Hero() {
   return (
     <section id="top" className="h-hero">
-      <h1 className="h-h1">Kloe Gaye is a Head of Social Media who makes content people remember.</h1>
+      <h1 className="h-h1">I am Kloe Gaye. I make content people remember.</h1>
       <div className="h-facts">
         <div>
           <div className="h-label">Currently</div>
