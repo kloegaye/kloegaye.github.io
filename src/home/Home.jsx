@@ -51,14 +51,15 @@ const reel = (r) => (r.driveId
   : { kind: 'video', slug: r.slug, title: r.title, detail: r.stat || 'Meta Ads', ratio: '4 / 5', label: 'UGC ad' });
 
 const WORK = [
-  drive('1UaioB_3Wp04DH1DvXOt76FQLBUJSyEmH', 'The Art of Chiang Mai Cafes', 'Short-form video', '4 / 3'),
+  drive('1UaioB_3Wp04DH1DvXOt76FQLBUJSyEmH', 'The Art of Chiang Mai Cafes', 'kloe.creates', '4 / 3'),
   drive(hl1.driveId, hl1.brand, 'UGC', '4 / 3'),
   drive(hl2.driveId, hl2.brand, 'UGC', '4 / 3'),
   drive(hl3.driveId, hl3.brand, 'UGC', '4 / 3'),
-  drive('1cLpYWMAir_GuFGrPeEhUbANfFrltZiSH', 'Lankinsen', 'Short-form video'),
-  drive('183AqegbGw2oTF0EVqGpNmjO-2JT8OyIQ', 'Brain Stacking', 'Short-form video'),
-  drive('166q2793ZcwUvwxJy88Byr6TAtKtMy-ED', 'Note A Book', 'Short-form video'),
-  drive('1Fy-UB5yxyrVIs3E7zR7DigBO-eJOllJk', 'Book Embosser', 'Short-form video'),
+  drive('1cLpYWMAir_GuFGrPeEhUbANfFrltZiSH', 'Lankinsen', 'kloe.creates'),
+  drive('183AqegbGw2oTF0EVqGpNmjO-2JT8OyIQ', 'Brain Stacking', 'kloe.creates'),
+  drive('166q2793ZcwUvwxJy88Byr6TAtKtMy-ED', 'Note A Book', 'kloe.creates'),
+  drive('1Fy-UB5yxyrVIs3E7zR7DigBO-eJOllJk', 'Book Embosser', 'kloe.creates'),
+  drive('1k8vSWd41CGDBmRNBTbEi6lF0oJhoDUjt', 'Chiang Mai Rent', 'kloe.creates'),
   { kind: 'youtube', id: 'rjpmPK3ATEc', title: 'Tagalog Tea Time, produced end to end', detail: 'Podcast · Ling' },
   { kind: 'link', href: '/ugc.html', image: '/images/work-ugc.jpg', ratio: '4 / 5',
     title: 'The UGC program that converts', detail: 'UGC · Paid social 2025–26' },
@@ -71,7 +72,6 @@ const WORK = [
     title: 'The ICRC’s global TikTok task force', detail: 'Social · Nonprofit 2021–23' },
   drive(ic1, 'ICRC', 'TikTok'),
   reel(ad3),
-  drive('1k8vSWd41CGDBmRNBTbEi6lF0oJhoDUjt', 'Chiang Mai Rent', 'Short-form video'),
   drive(ic2, 'ICRC', 'TikTok'),
   reel(ad4),
   drive(ic3, 'ICRC', 'TikTok'),
