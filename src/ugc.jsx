@@ -177,7 +177,7 @@ function About() {
     <section className="h-section">
       <div className="h-split">
         <div className="h-media h-media--photo">
-          <img src="/images/kloe.jpg" alt="Headshot of Kloe Gaye smiling" loading="lazy" />
+          <img src="/images/kloe-portrait.jpg" alt="Headshot of Kloe Gaye smiling" loading="lazy" />
         </div>
         <div>
           <div className="h-label">About</div>

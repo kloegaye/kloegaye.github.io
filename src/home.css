@@ -428,3 +428,13 @@ a.h-tile:hover .h-media img,
 
 /* phones: one column, kept to a comfortable size */
 .h-stack { max-width: 560px; }
+
+/* About: the photo stretches to the full height of the text beside it */
+@media (min-width: 1024px) {
+  .h-split { align-items: stretch; }
+  .h-split > .h-media--photo { aspect-ratio: auto; height: 100%; min-height: 420px; }
+}
+.h-media--photo img { object-position: 50% 15%; }
+@media (max-width: 1023px) {
+  .h-media--photo { aspect-ratio: 2 / 3; max-width: 420px; }
+}
