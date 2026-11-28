@@ -76,7 +76,7 @@ function Projects() {
 
         <section id="books" className="h-section h-section--first">
           <div className="h-label">Self-published works</div>
-          <div className="h-grid h-grid--2 h-books">
+          <div className="h-grid h-grid--3 h-books">
             {BOOKS.map((b) => (
               <article key={b.title} className="h-tile">
                 <div className="h-media" style={{ aspectRatio: '440 / 690', cursor: 'default' }}>
@@ -94,7 +94,7 @@ function Projects() {
 
         <section id="press" className="h-section">
           <div className="h-label">As featured in</div>
-          <div className="h-grid h-grid--2 h-press">
+          <div className="h-grid h-grid--3 h-press">
             {FEATURES.map((f) => (
               <a key={f.href} className="h-press__item" href={f.href} target="_blank" rel="noopener noreferrer">
                 <span className="h-press__title">&ldquo;{f.title}&rdquo;</span>
@@ -107,14 +107,14 @@ function Projects() {
 
         <section id="spoken-word" className="h-section">
           <div className="h-label">Spoken word poetry</div>
-          <div className="h-grid h-grid--2 h-embeds">
+          <div className="h-grid h-grid--3 h-embeds">
             {POEMS.map((u) => <InstagramEmbed key={u} url={u} />)}
           </div>
         </section>
 
         <section id="advocacy" className="h-section">
           <div className="h-label">Causes I speak up for</div>
-          <div className="h-grid h-grid--2 h-embeds">
+          <div className="h-grid h-grid--3 h-embeds">
             {ADVOCACY.map((u) => <InstagramEmbed key={u} url={u} />)}
           </div>
         </section>
@@ -122,7 +122,7 @@ function Projects() {
         <section id="podcast" className="h-section">
           <SectionHead label="The podcast" title="My own show, Politis"
             lede="The show where we talk about the language of politics and the politics of language. Booked, recorded, edited and shipped by me." />
-          <div className="h-grid h-grid--2">
+          <div className="h-grid h-grid--3">
             <LinkTile href={SPOTIFY_URL} external image="/images/politis-cover.jpg" alt="Politis podcast cover art"
               ratio="1 / 1" title="Politis" detail="Listen on Spotify" />
           </div>
