@@ -181,9 +181,17 @@ function ReelTile({ r }) {
 }
 
 /* Two staggered columns (items alternate left/right), single column on phones */
-function Masonry({ children }) {
+/* `heights` (optional): each item's height relative to its width, so items
+ * go into whichever column is shorter and the two stay level. */
+function Masonry({ children, heights }) {
   const items = React.Children.toArray(children);
-  const cols = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+  const cols = [[], []];
+  const total = [0, 0.15]; // right column starts slightly lower, staggered
+  items.forEach((it, i) => {
+    const c = heights ? (total[0] <= total[1] ? 0 : 1) : i % 2;
+    cols[c].push(it);
+    total[c] += (heights ? heights[i] : 1) + 0.12; // + caption and gap
+  });
   return (
     <>
       <div className="h-masonry">
@@ -276,33 +284,63 @@ function Hero() {
   );
 }
 
+/* All sample work in one two-column grid: no headings, just a
+ * "Title / detail" caption under each piece. Order is deliberate: it mixes
+ * case studies, UGC, ads and organic videos. Drive videos must be shared as
+ * "Anyone with the link" to play. */
+const [ad1, ad2, ad3, ad4] = REELS;
+const [hl1, hl2, hl3] = HIGHLIGHTS;
+const [ic1, ic2, ic3, ic4] = ICRC_VIDEOS.map((v) => v.driveId);
+const drive = (driveId, title, detail, ratio = '4 / 5') => ({ kind: 'drive', driveId, title, detail, ratio });
+const reel = (r) => (r.driveId
+  ? { kind: 'drive', driveId: r.driveId, title: r.title, detail: r.stat || 'Meta Ads', ratio: '4 / 5', label: 'UGC ad' }
+  : { kind: 'video', slug: r.slug, title: r.title, detail: r.stat || 'Meta Ads', ratio: '4 / 5', label: 'UGC ad' });
+
+const WORK = [
+  { kind: 'link', href: '/ugc.html', image: '/images/work-ugc.jpg', ratio: '4 / 5',
+    title: 'The UGC program that converts', detail: 'UGC · Paid social 2025–26' },
+  drive(hl1.driveId, hl1.brand, 'UGC', '4 / 3'),
+  reel(ad1),
+  drive('1m0v0k5OKd916_QOnTlxrI48tGTqqJxkF', 'Open Relationship', 'Promo'),
+  { kind: 'link', href: 'https://www.instagram.com/ling_app/', external: true, image: '/images/work-organic-heart.jpg', ratio: '1 / 1',
+    title: '+200% market share, all organic', detail: 'Organic social · Ling 2024–26' },
+  drive(hl2.driveId, hl2.brand, 'UGC', '4 / 3'),
+  reel(ad2),
+  drive('1UaioB_3Wp04DH1DvXOt76FQLBUJSyEmH', 'The Art of Chiang Mai Cafes', 'Short-form video'),
+  { kind: 'link', href: 'https://www.tiktok.com/@icrc', external: true, image: '/images/work-icrc-tiktok.jpg', ratio: '1 / 1',
+    title: 'The ICRC’s global TikTok task force', detail: 'Social · Nonprofit 2021–23' },
+  drive(ic1, 'ICRC', 'TikTok'),
+  drive('183AqegbGw2oTF0EVqGpNmjO-2JT8OyIQ', 'Brain Stacking', 'Short-form video'),
+  reel(ad3),
+  drive(hl3.driveId, hl3.brand, 'UGC', '4 / 3'),
+  drive('1k8vSWd41CGDBmRNBTbEi6lF0oJhoDUjt', 'Chiang Mai Rent', 'Short-form video'),
+  drive(ic2, 'ICRC', 'TikTok'),
+  drive('166q2793ZcwUvwxJy88Byr6TAtKtMy-ED', 'Note A Book', 'Short-form video'),
+  reel(ad4),
+  drive('1Fy-UB5yxyrVIs3E7zR7DigBO-eJOllJk', 'Book Embosser', 'Short-form video'),
+  { kind: 'link', href: 'https://apps.apple.com/gb/app/language-learning-with-ling/id1403783779', external: true, image: '/images/work-aso.png', ratio: '4 / 5',
+    title: 'Two markets, found in the stores', detail: 'App Store Optimization · Ling 2024–26' },
+  drive(ic3, 'ICRC', 'TikTok'),
+  drive('1cLpYWMAir_GuFGrPeEhUbANfFrltZiSH', 'Lankinsen', 'Short-form video'),
+  drive(ic4, 'ICRC', 'TikTok'),
+  { kind: 'youtube', id: 'rjpmPK3ATEc', title: 'Tagalog Tea Time, produced end to end', detail: 'Podcast · Ling' },
+];
+
+const ratioHeight = (w) => { const [a, b] = (w.ratio || '16 / 9').split('/').map(Number); return b / a; };
+
+function WorkItem({ w }) {
+  if (w.kind === 'link') return <LinkTile {...w} />;
+  if (w.kind === 'video') return <VideoTile src={`/reels/${w.slug}.mp4`} poster={`/reels/${w.slug}.jpg`} ratio={w.ratio} title={w.title} detail={w.detail} label={w.label} />;
+  if (w.kind === 'youtube') return <YouTubeTile id={w.id} title={w.title} detail={w.detail} label={w.title} />;
+  return <DriveTile driveId={w.driveId} ratio={w.ratio} title={w.title} detail={w.detail} label={w.label || w.title} />;
+}
+
 function Work() {
-  const [h1, h2, h3] = HIGHLIGHTS;
   return (
     <section id="work" className="h-section h-section--first">
-      <SectionHead label="UGC highlights" title={<>Capture your brand&rsquo;s essence</>}
-        lede="Aesthetic, scroll-stopping UGC for cafés and lifestyle brands." />
-      <div className="h-grid h-grid--3">
-        {[h1, h2, h3].map((h) => <DriveTile key={h.driveId} driveId={h.driveId} title={h.brand} detail="UGC" />)}
-      </div>
-
-      <div className="h-sub">
-        <SectionHead label="UGC ads" title={<>Capture your brand&rsquo;s audience</>}
-          lede="UGC ads that earned six-figure revenue in USD." />
-        <div className="h-grid h-grid--4">
-          {REELS.slice(0, 4).map((r) => <ReelTile key={r.slug} r={r} />)}
-        </div>
-        <div className="h-after"><TextLink href="/ugc.html">The UGC program in depth</TextLink></div>
-      </div>
-
-      <div className="h-sub">
-        <SectionHead label="International Committee of the Red Cross" title={<>Capture your brand&rsquo;s message</>}
-          lede="Educational and engaging organic short-form content." />
-        <div className="h-grid h-grid--4">
-          {ICRC_VIDEOS.map((h, i) => <DriveTile key={h.driveId} driveId={h.driveId} ratio="9 / 16" title="ICRC" detail="TikTok" label={`ICRC TikTok ${i + 1}`} />)}
-        </div>
-        <div className="h-after"><TextLink href="https://www.tiktok.com/@icrc" external>See the ICRC on TikTok</TextLink></div>
-      </div>
+      <Masonry heights={WORK.map(ratioHeight)}>
+        {WORK.map((w, i) => <WorkItem key={i} w={w} />)}
+      </Masonry>
     </section>
   );
 }
@@ -483,31 +521,6 @@ function Services() {
   );
 }
 
-function SelectedWork() {
-  return (
-    <section className="h-section">
-      <SectionHead label="Selected work" title="Proof, not promises"
-        lede="A few programs I’ve led end to end, from strategy through to the published, performing work." />
-      <Masonry>
-        <LinkTile href="/ugc.html" image="/images/work-ugc.jpg" ratio="4 / 5"
-          title="The UGC program that converts" detail="UGC · Paid social 2025–26" />
-        <LinkTile href="https://www.instagram.com/ling_app/" external image="/images/work-organic-heart.jpg" ratio="1 / 1"
-          title="+200% market share, all organic" detail="Organic social · Ling 2024–26" />
-        <LinkTile href="https://www.tiktok.com/@icrc" external image="/images/work-icrc-tiktok.jpg" ratio="1 / 1"
-          title="The ICRC’s global TikTok task force" detail="Social · Nonprofit 2021–23" />
-        <LinkTile href="https://apps.apple.com/gb/app/language-learning-with-ling/id1403783779" external image="/images/work-aso.png" ratio="4 / 5"
-          title="Two markets, found in the stores" detail="App Store Optimization · Ling 2024–26" />
-      </Masonry>
-      <div className="h-wide">
-        <YouTubeTile id="rjpmPK3ATEc" title="Tagalog Tea Time, produced end to end" detail="Podcast · Ling"
-          label="Tagalog Tea Time video" />
-        <p className="h-lede">Ling&rsquo;s podcast for Tagalog learners. I produce it from start to finish: planning
-          each episode, recording, editing and publishing it to YouTube.</p>
-      </div>
-    </section>
-  );
-}
-
 function Statement() {
   const stats = [
     ['200%+', 'Market share growth from organic Instagram'],
@@ -575,7 +588,6 @@ export function Home() {
         <Podcast />
         <Recommendations />
         <Services />
-        <SelectedWork />
         <Statement />
         <Contact />
       </main>
