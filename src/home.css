@@ -424,3 +424,6 @@ a.h-tile:hover .h-media img,
   .h-noprint { display: none !important; }
 }
 .h-meta--after { margin-top: 40px; }
+
+/* keep work tiles a comfortable size (not full content width) */
+.h-masonry, .h-stack { max-width: 760px; }
