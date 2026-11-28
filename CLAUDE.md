@@ -71,14 +71,21 @@ Kloe can always say "undo that" and you should revert the last change and republ
   Package manager is bun (`bun.lock`; CI uses bun).
 - React/ReactDOM are UMD globals from `public/vendor/`, loaded as `<script>` tags before the app.
   JSX is compiled with the classic runtime (`React.createElement`). Do not add a `react` npm import.
-- Design system: compiled bundle `public/_ds_bundle.js` exposes `window.KloeGayeDesignSystem_152bdb`.
-  Tokens and styles in `src/ds/`. Reuse its components and tokens rather than inventing new styles.
-- Pages:
-  - `index.html` → `src/main.jsx` → sections in `src/sections/` (Nav, Hero, WorkGrid, Podcast,
-    Services, Statement, About, Footer). Page styles in `src/app.css`.
-  - `ugc.html` → `src/ugc.jsx` + `src/ugc.css`: a hidden, unlinked UGC-creator page at
-    https://kloegaye.github.io/ugc.html. A new page needs its own HTML file and an entry in
-    `vite.config.js` `rollupOptions.input`.
+- Design (Nov 2026 redesign): light, minimal editorial look modelled on rachelchen.tech. Grainy
+  off-white page, Libre Baskerville serif headings (`@fontsource/libre-baskerville`), Aileron sans
+  (self-hosted, `src/ds/tokens/fonts.css`), one orange accent, square media tiles with a
+  "Title / detail" caption, fixed side nav on desktop and a top row on phones.
+  - All styles: `src/home.css` (classes `.h-*`, tokens `--h-*` on `:root`). CV extras: `src/cv.css`.
+  - Shared components (Nav, Footer, Caption, TextLink, LinkTile/DriveTile/VideoTile/YouTubeTile,
+    Masonry two-column grid): `src/home/ui.jsx`. Reuse these for anything new.
+  - Video lists (Drive IDs, local reels): `src/data.jsx`. Drive videos must be shared as
+    "Anyone with the link" or they won't play.
+  - The old dark design system (`public/_ds_bundle.js`, `src/ds/` except fonts) is no longer used.
+- Pages (each has its own HTML file + entry in `vite.config.js` `rollupOptions.input`):
+  - `index.html` → `src/main.jsx` → `src/home/Home.jsx`. Homepage sample work is ONE two-column
+    grid with no headings (Kloe's request), list `WORK` in Home.jsx.
+  - `ugc.html` → `src/ugc.jsx` (unlinked from the homepage body, linked in the nav).
+  - `projects.html` → `src/projects.jsx`; `cv.html` → `src/cv.jsx` (+ print styles for "Save as PDF").
 - Images go in `public/images/`, videos in `public/reels/`, referenced as `/images/...`. When
   Kloe gives you photos or videos, resize/compress them sensibly for the web before adding.
 - Page titles and social-share text live in the `<head>` of `index.html` / `ugc.html`; keep them

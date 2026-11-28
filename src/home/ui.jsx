@@ -1,0 +1,275 @@
+// Kloe Gaye portfolio - shared building blocks for every page: navigation,
+// footer, captions, links and the click-to-play media tiles. Styles live in
+// src/home.css (all classes start with .h-).
+
+const { useState, useEffect, useRef } = React;
+
+const EMAIL = 'kloegayem@gmail.com';
+const SPOTIFY_URL = 'https://open.spotify.com/show/033LR0sDePGK4ooQQHcmMY';
+const POLITIS_YT_URL = 'https://youtube.com/playlist?list=PLYTiZTRo_jY4';
+
+const SECTIONS = [
+  ['Work', 'work'],
+  ['About', 'about'],
+  ['Podcast', 'podcast'],
+  ['Services', 'services'],
+  ['Contact', 'contact'],
+];
+const PAGES = [
+  ['Projects', '/projects.html'],
+  ['UGC', '/ugc.html'],
+  ['CV', '/cv.html'],
+];
+const SOCIALS = [
+  ['LinkedIn', 'https://www.linkedin.com/in/kloegaye/'],
+  ['Email', `mailto:${EMAIL}`],
+  ['Instagram', 'https://www.instagram.com/kloegaye'],
+  ['YouTube', 'https://www.youtube.com/@kloegaye2893'],
+];
+
+/* ------------------------------------------------------------------ *
+ * Small shared pieces
+ * ------------------------------------------------------------------ */
+
+function PlayIcon() {
+  return (
+    <span className="h-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+    </span>
+  );
+}
+
+/* "Title / detail" line under every tile */
+function Caption({ title, detail }) {
+  return (
+    <div className="h-cap">
+      <span className="h-cap__title">{title}</span>
+      {detail && <><span className="h-cap__sep">/</span><span className="h-cap__detail">{detail}</span></>}
+    </div>
+  );
+}
+
+function TextLink({ href, children, external }) {
+  return (
+    <a className="h-link" href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      {children}<span className="h-link__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  );
+}
+
+function SectionHead({ label, title, lede }) {
+  return (
+    <div className="h-head">
+      {label && <div className="h-label">{label}</div>}
+      {title && <h2 className="h-h2">{title}</h2>}
+      {lede && <p className="h-lede">{lede}</p>}
+    </div>
+  );
+}
+
+/* Play/pause on keyboard for role="button" tiles */
+const onKey = (fn) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } };
+
+/* ------------------------------------------------------------------ *
+ * Tiles
+ * ------------------------------------------------------------------ */
+
+/* Image tile that links somewhere */
+function LinkTile({ href, image, alt = '', ratio = '4 / 3', title, detail, external }) {
+  return (
+    <a className="h-tile" href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      <div className="h-media" style={{ aspectRatio: ratio }}>
+        <img src={image} alt={alt} loading="lazy" />
+      </div>
+      <Caption title={title} detail={detail} />
+    </a>
+  );
+}
+
+/* Google Drive video: thumbnail first, Drive's player on click */
+function DriveTile({ driveId, ratio = '4 / 3', title, detail, label }) {
+  const [open, setOpen] = useState(false);
+  const [thumbOk, setThumbOk] = useState(true);
+  return (
+    <div className="h-tile">
+      <div className={`h-media${open ? ' is-playing' : ''}`} style={{ aspectRatio: ratio }}
+        {...(open ? {} : { role: 'button', tabIndex: 0, 'aria-label': `Play ${label || title}`, onClick: () => setOpen(true), onKeyDown: onKey(() => setOpen(true)) })}>
+        {open ? (
+          <iframe src={`https://drive.google.com/file/d/${driveId}/preview`} title={label || title}
+            allow="autoplay; fullscreen" allowFullScreen />
+        ) : (
+          <>
+            {thumbOk && (
+              <img src={`https://drive.google.com/thumbnail?id=${driveId}&sz=w800`} alt="" loading="lazy"
+                referrerPolicy="no-referrer" onError={() => setThumbOk(false)} />
+            )}
+            <PlayIcon />
+          </>
+        )}
+      </div>
+      {title && <Caption title={title} detail={detail} />}
+    </div>
+  );
+}
+
+/* Self-hosted video: poster still, click to play with sound, one at a time */
+function VideoTile({ src, poster, ratio = '9 / 16', title, detail, label }) {
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) {
+      document.querySelectorAll('.h-media video').forEach((o) => { if (o !== v) o.pause(); });
+      v.play();
+    } else v.pause();
+  };
+  return (
+    <div className="h-tile">
+      <div className={`h-media${playing ? ' is-playing' : ''}`} style={{ aspectRatio: ratio }}
+        role="button" tabIndex={0} aria-label={`${playing ? 'Pause' : 'Play'} ${label || title}`}
+        onClick={toggle} onKeyDown={onKey(toggle)}>
+        <video ref={ref} src={src} poster={poster} preload="none" playsInline
+          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+          onEnded={() => { setPlaying(false); if (ref.current) ref.current.currentTime = 0; }} />
+        <PlayIcon />
+      </div>
+      {title && <Caption title={title} detail={detail} />}
+    </div>
+  );
+}
+
+/* YouTube: thumbnail first, YouTube's player on click */
+function YouTubeTile({ id, title, detail, label }) {
+  const [open, setOpen] = useState(false);
+  const [thumb, setThumb] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+  const fallback = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  return (
+    <div className="h-tile">
+      <div className={`h-media${open ? ' is-playing' : ''}`} style={{ aspectRatio: '16 / 9' }}
+        {...(open ? {} : { role: 'button', tabIndex: 0, 'aria-label': `Play ${label || title}`, onClick: () => setOpen(true), onKeyDown: onKey(() => setOpen(true)) })}>
+        {open ? (
+          <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={label || title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        ) : (
+          <>
+            {thumb && (
+              <img src={thumb} alt="" loading="lazy"
+                onLoad={(e) => { if (e.currentTarget.naturalWidth <= 120) setThumb(fallback); }}
+                onError={() => setThumb((t) => (t !== fallback ? fallback : null))} />
+            )}
+            <PlayIcon />
+          </>
+        )}
+      </div>
+      <Caption title={title} detail={detail} />
+    </div>
+  );
+}
+
+/* A reel from the UGC ads list: local file or Drive */
+function ReelTile({ r }) {
+  return r.driveId
+    ? <DriveTile driveId={r.driveId} ratio="9 / 16" title={r.title} detail={r.stat} label={typeof r.title === 'string' ? r.title : 'UGC ad'} />
+    : <VideoTile src={`/reels/${r.slug}.mp4`} poster={`/reels/${r.slug}.jpg`} title={r.title} detail={r.stat || 'Meta Ads'} label="UGC ad" />;
+}
+
+/* Two staggered columns (items alternate left/right), single column on phones */
+/* `heights` (optional): each item's height relative to its width, so items
+ * go into whichever column is shorter and the two stay level. */
+function Masonry({ children, heights }) {
+  const items = React.Children.toArray(children);
+  const cols = [[], []];
+  const total = [0, 0.15]; // right column starts slightly lower, staggered
+  items.forEach((it, i) => {
+    const c = heights ? (total[0] <= total[1] ? 0 : 1) : i % 2;
+    cols[c].push(it);
+    total[c] += (heights ? heights[i] : 1) + 0.12; // + caption and gap
+  });
+  return (
+    <>
+      <div className="h-masonry">
+        {cols.map((c, i) => <div key={i} className="h-masonry__col">{c}</div>)}
+      </div>
+      <div className="h-stack">{items}</div>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Navigation
+ * ------------------------------------------------------------------ */
+
+function useActiveSection(enabled) {
+  const [active, setActive] = useState(enabled ? 'work' : null);
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const els = SECTIONS.map(([, id]) => document.getElementById(id)).filter(Boolean);
+    const onScroll = () => {
+      const line = window.innerHeight * 0.35;
+      let current = els[0] && els[0].id;
+      els.forEach((el) => { if (el.getBoundingClientRect().top <= line) current = el.id; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = els[els.length - 1].id;
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+  }, [enabled]);
+  return active;
+}
+
+/* `page`: 'home' (section links scroll, active one follows the scroll) or the
+ * page's own path ('/ugc.html' etc.), which is then shown as active. */
+function Nav({ page = 'home' }) {
+  const home = page === 'home';
+  const active = useActiveSection(home);
+  const sec = (id) => (home ? `#${id}` : `/#${id}`);
+  const cls = (on) => (on ? 'is-active' : '');
+  return (
+    <>
+      <a className="h-name" href={home ? '#top' : '/'}>Kloe Gaye</a>
+      <a className="h-corner" href={`mailto:${EMAIL}`}>Book a call</a>
+
+      {/* Desktop: quiet list on the left */}
+      <nav className="h-side h-noprint" aria-label="Site">
+        <ul>
+          {SECTIONS.map(([l, id]) => (
+            <li key={id}><a href={sec(id)} className={cls(active === id)}>{l}</a></li>
+          ))}
+        </ul>
+        <ul className="h-side__pages">
+          {PAGES.map(([l, h]) => <li key={h}><a href={h} className={cls(page === h)}>{l}</a></li>)}
+        </ul>
+      </nav>
+
+      {/* Phones/tablets: one row along the top */}
+      <header className="h-top h-noprint">
+        <nav aria-label="Site">
+          {SECTIONS.map(([l, id]) => (
+            <a key={id} href={sec(id)} className={cls(active === id)}>{l}</a>
+          ))}
+          <span className="h-top__div" aria-hidden="true" />
+          {PAGES.map(([l, h]) => <a key={h} href={h} className={cls(page === h)}>{l}</a>)}
+        </nav>
+      </header>
+    </>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="h-footer h-noprint">
+      <span className="h-footer__mark" aria-hidden="true" />
+      <span className="h-footer__copy">&copy; 2026 Kloe Gaye</span>
+      <nav aria-label="Elsewhere">
+        {SOCIALS.map(([l, h]) => (
+          <a key={l} href={h} {...(h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l}</a>
+        ))}
+      </nav>
+    </footer>
+  );
+}
+
+export { EMAIL, SPOTIFY_URL, POLITIS_YT_URL, PlayIcon, Caption, TextLink, SectionHead, LinkTile, DriveTile, VideoTile, YouTubeTile, ReelTile, Masonry, Nav, Footer };

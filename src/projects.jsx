@@ -1,18 +1,13 @@
-// Kloe Gaye - personal projects page entry.
+// Kloe Gaye - personal projects page (projects.html).
 //
-// Same global-bundle setup as main.jsx: React/ReactDOM and
-// window.KloeGayeDesignSystem_152bdb are loaded as classic <script> tags
-// before this module. Spoken word pieces use Instagram's official embed
-// (blockquote + embed.js), as do the advocacy posts; without the script they
-// degrade to plain links.
+// Same light, minimal look as the homepage (src/home.css + src/home/ui.jsx).
+// Spoken word pieces and advocacy posts use Instagram's official embed
+// (blockquote + embed.js); without the script they fall back to plain links.
 
-import './ds/styles.css';
-import './app.css';
-import './projects.css';
-
-const { SectionHeader, Button, Kicker } = window.KloeGayeDesignSystem_152bdb;
-
-const CONTAINER = { maxWidth: 'var(--container)', margin: '0 auto', padding: '0 var(--gutter)' };
+import './ds/tokens/fonts.css';
+import '@fontsource/libre-baskerville/400.css';
+import './home.css';
+import { EMAIL, SPOTIFY_URL, POLITIS_YT_URL, SectionHead, TextLink, LinkTile, Nav, Footer } from './home/ui.jsx';
 
 const BOOKS = [
   { title: 'naked.', subtitle: 'the ugly parts of you', kind: 'Poems and prose', cover: '/images/book-naked.jpg',
@@ -42,36 +37,9 @@ const ADVOCACY = [
   'https://www.instagram.com/p/DbOHtYHkjsh/',
 ];
 
-const SPOTIFY_URL = 'https://open.spotify.com/show/033LR0sDePGK4ooQQHcmMY';
-const YOUTUBE_URL = 'https://youtube.com/playlist?list=PLYTiZTRo_jY4';
-
-function Header() {
-  return (
-    <header style={{ borderBottom: '1px solid var(--divider)' }}>
-      <div style={{ ...CONTAINER, display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72, gap: 16 }}>
-        <a href="/" className="kgp-navlink" style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '-0.02em', fontSize: 20, color: 'var(--text)', textDecoration: 'none' }}>
-          Kloe&nbsp;<em style={{ fontStyle: 'italic', fontWeight: 500 }}>Gaye</em>
-        </a>
-        <span className="kgp-pj-headtag" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--text-faint)' }}>
-          Personal&nbsp;projects
-        </span>
-        <Button variant="ghost" size="sm" arrow href="/">Portfolio</Button>
-      </div>
-    </header>
-  );
-}
-
-function Section({ id, children }) {
-  return (
-    <section id={id} className="kgp-pj-section">
-      <div style={CONTAINER}>{children}</div>
-    </section>
-  );
-}
-
 function InstagramEmbed({ url }) {
   return (
-    <div className="kgp-pj-poem">
+    <div className="h-embed">
       <blockquote className="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14"
         style={{ margin: 0, width: '100%', minWidth: 0, maxWidth: '100%' }}>
         <a href={url} target="_blank" rel="noopener noreferrer">View on Instagram</a>
@@ -95,96 +63,84 @@ function Projects() {
   }, []);
 
   return (
-    <React.Fragment>
-      <Header />
-      <main>
-        <div style={CONTAINER}>
-          <div className="kgp-pj-top">
-            <Kicker rule>Outside the day job</Kicker>
-            <h1 className="kgp-pj-title">Personal <em>projects</em></h1>
-            <p className="kgp-pj-lede">
-              The work I make for myself: books I wrote and published on my own, poems I perform,
-              causes I speak up for, and a podcast I host.
-            </p>
-          </div>
-        </div>
+    <div className="h-page">
+      <Nav page="/projects.html" />
+      <main className="h-main">
+        <section id="top" className="h-hero">
+          <h1 className="h-h1">Outside the day job, I write, perform and speak up.</h1>
+          <p className="h-lede h-lede--hero">
+            The work I make for myself: books I wrote and published on my own, poems I perform,
+            causes I speak up for, and a podcast I host.
+          </p>
+        </section>
 
-        <Section id="books">
-          <SectionHeader kicker="Self-published works" title={<>Written, designed and <em>published</em> by me</>} />
-          <div className="kgp-pj-books">
+        <section id="books" className="h-section h-section--first">
+          <div className="h-label">Self-published works</div>
+          <div className="h-grid h-grid--2 h-books">
             {BOOKS.map((b) => (
-              <article key={b.title} className="kgp-pj-book">
-                <div className="kgp-pj-cover">
-                  <img src={b.cover} alt={`Cover of ${b.title} by Kloe Gaye`} loading="lazy" width="440" height="690" />
+              <article key={b.title} className="h-tile">
+                <div className="h-media" style={{ aspectRatio: '440 / 690', cursor: 'default' }}>
+                  <img src={b.cover} alt={`Cover of ${b.title} by Kloe Gaye`} loading="lazy" />
                 </div>
-                <div>
-                  <span className="kgp-pj-meta">{b.kind}</span>
-                  <h3 className="kgp-pj-booktitle">{b.title}</h3>
-                  {b.subtitle && <p className="kgp-pj-subtitle">{b.subtitle}</p>}
-                  <p className="kgp-pj-text">{b.blurb}</p>
+                <div className="h-cap">
+                  <span className="h-cap__title">{b.title}</span><span className="h-cap__sep">/</span><span className="h-cap__detail">{b.kind}</span>
                 </div>
+                {b.subtitle && <p className="h-book__sub">{b.subtitle}</p>}
+                <p className="h-lede">{b.blurb}</p>
               </article>
             ))}
           </div>
-        </Section>
+        </section>
 
-        <Section id="press">
-          <SectionHeader kicker="Magazine features" title={<>As featured <em>in</em></>} />
-          <div className="kgp-pj-press">
+        <section id="press" className="h-section">
+          <div className="h-label">As featured in</div>
+          <div className="h-grid h-grid--2 h-press">
             {FEATURES.map((f) => (
-              <a key={f.href} className="kgp-pj-feature" href={f.href} target="_blank" rel="noopener noreferrer">
-                <span className="kgp-pj-meta">{f.outlet} &middot; {f.year}</span>
-                <span className="kgp-pj-feature-title">&ldquo;{f.title}&rdquo;</span>
-                <span className="kgp-pj-readlink">Read the feature <span aria-hidden="true">&rarr;</span></span>
+              <a key={f.href} className="h-press__item" href={f.href} target="_blank" rel="noopener noreferrer">
+                <span className="h-press__title">&ldquo;{f.title}&rdquo;</span>
+                <span className="h-cap"><span className="h-cap__title">{f.outlet}</span><span className="h-cap__sep">/</span><span className="h-cap__detail">{f.year}</span></span>
+                <span className="h-link">Read the feature<span className="h-link__arrow" aria-hidden="true">&rarr;</span></span>
               </a>
             ))}
           </div>
-        </Section>
+        </section>
 
-        <Section id="spoken-word">
-          <SectionHeader kicker="Spoken word poetry" title={<>Poems, out <em>loud</em></>} />
-          <div className="kgp-pj-poems">
+        <section id="spoken-word" className="h-section">
+          <div className="h-label">Spoken word poetry</div>
+          <div className="h-grid h-grid--2 h-embeds">
             {POEMS.map((u) => <InstagramEmbed key={u} url={u} />)}
           </div>
-        </Section>
+        </section>
 
-        <Section id="advocacy">
-          <SectionHeader kicker="Advocacy" title={<>Causes I speak <em>up</em> for</>} />
-          <div className="kgp-pj-poems">
+        <section id="advocacy" className="h-section">
+          <div className="h-label">Causes I speak up for</div>
+          <div className="h-grid h-grid--2 h-embeds">
             {ADVOCACY.map((u) => <InstagramEmbed key={u} url={u} />)}
           </div>
-        </Section>
+        </section>
 
-        <Section id="podcast">
-          <div className="kgp-podcast-grid" style={{
-            display: 'grid', gridTemplateColumns: 'minmax(0, 320px) 1fr',
-            gap: 'clamp(2rem,5vw,5rem)', alignItems: 'center',
-          }}>
-            <a className="kgp-podcast-cover" href={SPOTIFY_URL} target="_blank" rel="noopener"
-              aria-label="Politis on Spotify">
-              <img src="/images/politis-cover.jpg" alt="Politis podcast cover art" loading="lazy" />
-            </a>
-            <div>
-              <SectionHeader kicker="The Podcast" title={<>My own show, <em>Politis</em></>}
-                lede="The show where we talk about the language of politics and the politics of language. Booked, recorded, edited and shipped by me." />
-              <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 32, flexWrap: 'wrap' }}>
-                <Button variant="secondary" arrow href={SPOTIFY_URL} target="_blank" rel="noopener">
-                  Listen on Spotify
-                </Button>
-                <Button variant="secondary" arrow href={YOUTUBE_URL} target="_blank" rel="noopener">
-                  Watch on YouTube
-                </Button>
-              </div>
-            </div>
+        <section id="podcast" className="h-section">
+          <SectionHead label="The podcast" title="My own show, Politis"
+            lede="The show where we talk about the language of politics and the politics of language. Booked, recorded, edited and shipped by me." />
+          <div className="h-grid h-grid--2">
+            <LinkTile href={SPOTIFY_URL} external image="/images/politis-cover.jpg" alt="Politis podcast cover art"
+              ratio="1 / 1" title="Politis" detail="Listen on Spotify" />
           </div>
-        </Section>
+          <div className="h-after h-after--row">
+            <TextLink href={SPOTIFY_URL} external>Listen on Spotify</TextLink>
+            <TextLink href={POLITIS_YT_URL} external>Watch on YouTube</TextLink>
+          </div>
+        </section>
 
-        <div style={{ ...CONTAINER }} className="kgp-pj-end">
-          <Button variant="secondary" arrow href="/">See my work</Button>
-          <Button variant="ghost" arrow href="mailto:kloegayem@gmail.com">Get in touch</Button>
-        </div>
+        <section className="h-section h-section--tight">
+          <div className="h-after h-after--row">
+            <TextLink href="/">See my work</TextLink>
+            <TextLink href={`mailto:${EMAIL}`}>Get in touch</TextLink>
+          </div>
+        </section>
       </main>
-    </React.Fragment>
+      <Footer />
+    </div>
   );
 }
 

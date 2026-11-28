@@ -369,3 +369,58 @@ a.h-tile:hover .h-media img,
   .h-acc__inner { padding-left: 0; }
   .h-footer nav { margin-left: 0; width: 100%; order: 3; gap: 8px 24px; }
 }
+
+/* ============================================================
+   Shared extras used by the UGC, Projects and CV pages
+   ============================================================ */
+.h-lede--hero { font-size: 16px; max-width: 58ch; margin-top: 28px !important; }
+.h-label--gap { margin-top: 28px; }
+
+/* bullet list with short orange dashes */
+.h-bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--h-ink-70); max-width: 62ch; }
+.h-bullets li { position: relative; padding-left: 18px; }
+.h-bullets li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 8px; height: 1px; background: var(--h-accent); }
+.h-bullets b { font-weight: 600; color: var(--h-ink); }
+
+/* numbered two-column list (UGC formats) */
+.h-list2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--h-gap); border-bottom: 1px solid var(--h-line); }
+.h-list2 > div { border-top: 1px solid var(--h-line); padding: 20px 24px 24px 0; }
+.h-list2__ix { font-size: 13px; color: var(--h-ink-40); }
+.h-list2 h3 { font-family: var(--h-serif); font-weight: 400; font-size: 1.2rem; letter-spacing: -0.015em; margin: 6px 0 6px; }
+.h-list2 p { font-size: 15px; line-height: 1.55; color: var(--h-ink-70); }
+
+/* minimal table (UGC case study) */
+.h-table-wrap { overflow-x: auto; border-top: 1px solid var(--h-line); border-bottom: 1px solid var(--h-line); }
+.h-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.h-table th { text-align: left; font-weight: 400; color: var(--h-ink-55); padding: 14px 16px 14px 0; white-space: nowrap; }
+.h-table td { padding: 16px 16px 16px 0; border-top: 1px solid var(--h-line); vertical-align: top; color: var(--h-ink); }
+.h-table th:not(:first-child), .h-table td:not(:first-child) { text-align: right; padding-right: 0; padding-left: 16px; font-variant-numeric: tabular-nums; }
+.h-table__name { display: block; }
+.h-table small { display: block; color: var(--h-ink-55); font-size: 13px; margin-top: 2px; }
+.h-table__accent { color: var(--h-accent) !important; }
+
+/* single testimonial */
+.h-rec--single { margin-top: 16px; max-width: 720px; }
+.h-rec--single blockquote { font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+
+/* projects page */
+.h-book__sub { font-family: var(--h-serif); font-style: italic; font-size: 15px; color: var(--h-ink-70); margin-top: 4px !important; }
+.h-books .h-lede { margin-top: 8px !important; }
+.h-press { margin-top: 8px; }
+.h-press__item { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 20px; border-top: 1px solid var(--h-line); }
+.h-press__item .h-cap { margin-top: 0; }
+.h-press__title { font-family: var(--h-serif); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.4; letter-spacing: -0.015em; transition: color .2s; }
+.h-press__item:hover .h-press__title { color: var(--h-accent); }
+.h-press__item:hover .h-link { color: var(--h-accent) !important; border-color: currentColor; }
+.h-embeds { margin-top: 8px; align-items: start; }
+.h-embed { min-width: 0; }
+.h-embed .instagram-media { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--h-line) !important; }
+.h-embed iframe { max-width: 100% !important; min-width: 0 !important; }
+
+@media (max-width: 720px) {
+  .h-list2 { grid-template-columns: 1fr; }
+}
+@media print {
+  .h-noprint { display: none !important; }
+}
+.h-meta--after { margin-top: 40px; }
