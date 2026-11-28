@@ -261,15 +261,15 @@ function Hero() {
       <div className="h-facts">
         <div>
           <div className="h-label">Currently</div>
-          <p>Leading content @ Ling,{' '}<br />a language-learning start-up</p>
+          <p>Leading social media strategy at Ling, an app start-up</p>
         </div>
         <div>
           <div className="h-label">Previously</div>
-          <p>Social media @ the ICRC, broadcast training @ CNN Philippines, and brands in Australia and Singapore.</p>
+          <p>Creating social media for the International Committee of the Red Cross</p>
         </div>
         <div>
           <div className="h-label">Open to</div>
-          <p>Lead roles in 2026,{' '}<br />remote or hybrid</p>
+          <p>Lead roles in 2027,{' '}<br />Freelance clients</p>
         </div>
       </div>
     </section>
