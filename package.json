@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@fontsource/libre-baskerville": "^5.3.0",
     "vite": "^8.3.1"
   },
   "engines": {
