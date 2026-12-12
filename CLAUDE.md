@@ -74,7 +74,8 @@ Kloe can always say "undo that" and you should revert the last change and republ
 - Design (Dec 2026 redesign): modelled on diabrowser.com. Homepage opens on a full-bleed painted cover
   (`public/images/cover.jpg`, Van Gogh) with frosted-glass panels, pill buttons, rounded tiles (`--h-r`),
   a floating frosted pill nav (`.h-bar`) on every page, white cards for quotes/services/stats, and a
-  painted contact card. Accent is cornflower blue. Underneath: grainy
+  painted contact card. Services (right after About) is a numbered list + browser-window panel
+  (`.h-svc*`, `.h-win*`), modelled on Dia's "reads between the tabs" block. Accent is cornflower blue. Underneath: grainy
   off-white page, Libre Baskerville serif headings (`@fontsource/libre-baskerville`), Aileron sans
   (self-hosted, `src/ds/tokens/fonts.css`), media tiles with a
   "Title / detail" caption, floating top pill nav.

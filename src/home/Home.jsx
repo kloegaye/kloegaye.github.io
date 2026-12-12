@@ -205,34 +205,81 @@ const SERVICES = [
     tools: ['Vista Social', 'Hootsuite', 'Claude'] },
 ];
 
+/* Services, laid out like diabrowser.com's "reads between the tabs" block:
+ * numbered list on the left (the open one has a bar and its summary), and a
+ * browser-window panel on the right with a painted header (a crop of the
+ * cover painting) and the wins + tools. Advances by itself every few
+ * seconds until a visitor picks one. On phones the panel sits under the
+ * open item. */
+const CROPS = ['20% 18%', '88% 30%', '55% 62%', '10% 70%', '75% 85%', '40% 40%'];
+const AUTO_MS = 7000;
+
+function ServicePanel({ s, i }) {
+  return (
+    <div className="h-win" aria-live="polite">
+      <div className="h-win__bar" aria-hidden="true">
+        <span className="h-win__nav">&lsaquo;</span><span className="h-win__nav">&rsaquo;</span>
+        <span className="h-win__crumb"><span>Kloe Gaye /</span> {s.title}</span>
+        <a className="h-win__btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent(s.title)}`} tabIndex={-1}>Book a call</a>
+      </div>
+      <div className="h-win__body">
+        <span className="h-win__side h-win__side--l" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(SERVICES.length).padStart(2, '0')}</span>
+        <span className="h-win__side h-win__side--r" aria-hidden="true">Services</span>
+        <div className="h-win__art" style={{ backgroundPosition: CROPS[i % CROPS.length] }}>
+          <h3>{s.title}</h3>
+        </div>
+        <div className="h-win__under">
+          <p className="h-win__note">{s.body}</p>
+          <p className="h-win__credit">Wheat Field behind Saint-Paul, Vincent van Gogh, 1889. Oil on canvas</p>
+        </div>
+        <div className="h-win__card">
+          <p className="h-win__kicker">What I&rsquo;ve done</p>
+          <div>
+            <ul>{s.wins.map((w) => <li key={w}>{w}</li>)}</ul>
+            <div className="h-meta"><b>Tools</b> {s.tools.join(' · ')}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Services() {
   const [open, setOpen] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const small = typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches;
+  React.useEffect(() => {
+    if (!auto || window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 1023px)').matches) return undefined;
+    const t = setTimeout(() => setOpen((o) => (o + 1) % SERVICES.length), AUTO_MS);
+    return () => clearTimeout(t);
+  }, [open, auto]);
+  const pick = (i) => { setAuto(false); setOpen(i); };
   return (
-    <section id="services" className="h-section">
-      <SectionHead label="Services" title="What I run"
-        lede="I can fully operate as a team of one for the whole content function: from the strategy doc to the last published frame down to the performance tracking." />
-      <div className="h-acc">
-        {SERVICES.map((s, i) => {
-          const isOpen = open === i;
-          return (
-            <div key={s.title} className={`h-acc__item${isOpen ? ' is-open' : ''}`}>
-              <button className="h-acc__head" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)}>
-                <span className="h-acc__ix">{String(i + 1).padStart(2, '0')}</span>
-                <span className="h-acc__title">{s.title}</span>
-                <span className="h-acc__sign" aria-hidden="true" />
-              </button>
-              <div className="h-acc__panel">
-                <div>
-                  <div className="h-acc__inner">
-                    <p className="h-acc__body">{s.body}</p>
-                    <ul>{s.wins.map((w) => <li key={w}>{w}</li>)}</ul>
-                    <div className="h-meta"><b>Tools</b> {s.tools.join(' · ')}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+    <section id="services" className="h-section h-svc">
+      <div className="h-svc__head">
+        <div className="h-label">Services</div>
+        <h2 className="h-h2 h-svc__title">What I run</h2>
+        <p className="h-lede">I can fully operate as a team of one for the whole content function: from the strategy
+          doc to the last published frame down to the performance tracking.</p>
+      </div>
+      <div className="h-svc__grid">
+        <ol className="h-svc__list">
+          {SERVICES.map((s, i) => {
+            const on = open === i;
+            return (
+              <li key={s.title} className={`h-svc__item${on ? ' is-open' : ''}`}>
+                {on && auto && !small && <span key={open} className="h-svc__progress" style={{ animationDuration: `${AUTO_MS}ms` }} aria-hidden="true" />}
+                <button className="h-svc__btn" aria-expanded={on} onClick={() => pick(i)}>
+                  <span className="h-svc__ix">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="h-svc__name">{s.title}</span>
+                </button>
+                <div className="h-svc__more"><div><p>{s.body}</p></div></div>
+                {on && <div className="h-svc__inline"><ServicePanel s={s} i={i} /></div>}
+              </li>
+            );
+          })}
+        </ol>
+        <div className="h-svc__stage"><ServicePanel s={SERVICES[open]} i={open} /></div>
       </div>
     </section>
   );
@@ -288,9 +335,9 @@ export function Home() {
       <main className="h-main">
         <Work />
         <About />
+        <Services />
         <Podcast />
         <Recommendations />
-        <Services />
         <Statement />
         <Contact />
       </main>

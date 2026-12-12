@@ -11,8 +11,8 @@ const POLITIS_YT_URL = 'https://youtube.com/playlist?list=PLYTiZTRo_jY4';
 const SECTIONS = [
   ['Work', 'work'],
   ['About', 'about'],
-  ['Podcast', 'podcast'],
   ['Services', 'services'],
+  ['Podcast', 'podcast'],
   ['Contact', 'contact'],
 ];
 const PAGES = [
