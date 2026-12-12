@@ -25,7 +25,7 @@ const EXPERIENCE = [
     roles: [
       { title: 'Social Media Team Lead, Organic Content', dates: 'March 2026 – Present', points: [
         'Own the organic strategy across Facebook, Instagram, YouTube, Threads and Spotify, covering 6+ brand profiles.',
-        'Lead a team of three freelance creators producing content for all profiles.',
+        'Lead a team of three social media marketers managing every Ling profile across six channels.',
         'Run the YouTube and Facebook channels end to end: content strategy, production, search optimization, analytics and reporting.',
         'Created and produce the Tagalog Tea Time podcast on Spotify, from concept to publishing.',
       ] },
