@@ -154,7 +154,7 @@ function Recommendations() {
 
 // `wins` and `tools` come from Kloe's CV - keep them factual.
 const SERVICES = [
-  { title: 'Social media strategy',
+  { title: 'Social Media Strategy',
     body: 'Channel plans, positioning, hooks, posting calendars and weekly reporting.',
     wins: [
       'Owned the organic strategy for Ling across Facebook, Instagram, YouTube, Threads and Spotify, covering 6+ brand profiles.',
@@ -172,7 +172,7 @@ const SERVICES = [
       'Presented on camera, and wrote scripts and edited behind it.',
     ],
     tools: ['CapCut', 'vidIQ', 'Canva'] },
-  { title: 'Podcast production',
+  { title: 'Podcast Production',
     body: 'Guest booking, run-of-show, editing, publishing and clips.',
     wins: [
       'Created and produced Ling’s Tagalog Tea Time podcast on Spotify, from concept to publishing.',
@@ -180,7 +180,7 @@ const SERVICES = [
       'Researched, wrote and produced segments for Business RoundUp during broadcast training at CNN Philippines.',
     ],
     tools: ['Spotify', 'CapCut', 'Canva'] },
-  { title: 'Content calendars',
+  { title: 'Content Calendars',
     body: 'One calendar across every channel, mapped to launches and goals.',
     wins: [
       'Planned and scheduled content for 6+ brand profiles across five platforms at Ling.',
@@ -196,7 +196,7 @@ const SERVICES = [
       'Owned analytics and reporting for Ling’s YouTube and Facebook channels.',
     ],
     tools: ['Amplitude', 'AppsFlyer', 'AppTweak', 'App Store Connect', 'Google Play Console', 'Apple Search Ads', 'vidIQ'] },
-  { title: 'Teams & schedules',
+  { title: 'Teams & Schedules',
     body: 'Hiring, training and managing freelancers and the production schedule.',
     wins: [
       'Led a team of social media marketers producing content for every Ling profile across six channels.',
