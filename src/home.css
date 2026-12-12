@@ -647,4 +647,4 @@ a.h-tile:hover .h-media img,
 }
 
 /* cover headline: last sentence in the accent colour, italic */
-.h-cover__em { font-style: italic; color: #c4d3ff; }   /* light tint of the accent, readable on the painting */
+.h-cover__em { font-style: italic; color: #f6e36a; }   /* same yellow as the Services panel titles */
