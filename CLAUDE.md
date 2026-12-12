@@ -71,10 +71,13 @@ Kloe can always say "undo that" and you should revert the last change and republ
   Package manager is bun (`bun.lock`; CI uses bun).
 - React/ReactDOM are UMD globals from `public/vendor/`, loaded as `<script>` tags before the app.
   JSX is compiled with the classic runtime (`React.createElement`). Do not add a `react` npm import.
-- Design (Nov 2026 redesign): light, minimal editorial look modelled on rachelchen.tech. Grainy
+- Design (Dec 2026 redesign): modelled on diabrowser.com. Homepage opens on a full-bleed painted cover
+  (`public/images/cover.jpg`, Van Gogh) with frosted-glass panels, pill buttons, rounded tiles (`--h-r`),
+  a floating frosted pill nav (`.h-bar`) on every page, white cards for quotes/services/stats, and a
+  painted contact card. Accent is cornflower blue. Underneath: grainy
   off-white page, Libre Baskerville serif headings (`@fontsource/libre-baskerville`), Aileron sans
-  (self-hosted, `src/ds/tokens/fonts.css`), one orange accent, square media tiles with a
-  "Title / detail" caption, fixed side nav on desktop and a top row on phones.
+  (self-hosted, `src/ds/tokens/fonts.css`), media tiles with a
+  "Title / detail" caption, floating top pill nav.
   - All styles: `src/home.css` (classes `.h-*`, tokens `--h-*` on `:root`). CV extras: `src/cv.css`.
   - Shared components (Nav, Footer, Caption, TextLink, LinkTile/DriveTile/VideoTile/YouTubeTile,
     Masonry two-column grid): `src/home/ui.jsx`. Reuse these for anything new.

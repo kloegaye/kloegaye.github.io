@@ -205,13 +205,13 @@ function Masonry({ children, heights, columns = 3 }) {
  * ------------------------------------------------------------------ */
 
 function useActiveSection(enabled) {
-  const [active, setActive] = useState(enabled ? 'work' : null);
+  const [active, setActive] = useState(null);
   useEffect(() => {
     if (!enabled) return undefined;
     const els = SECTIONS.map(([, id]) => document.getElementById(id)).filter(Boolean);
     const onScroll = () => {
       const line = window.innerHeight * 0.35;
-      let current = els[0] && els[0].id;
+      let current = null;
       els.forEach((el) => { if (el.getBoundingClientRect().top <= line) current = el.id; });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = els[els.length - 1].id;
       setActive(current);
@@ -232,33 +232,17 @@ function Nav({ page = 'home' }) {
   const sec = (id) => (home ? `#${id}` : `/#${id}`);
   const cls = (on) => (on ? 'is-active' : '');
   return (
-    <>
-      <a className="h-name" href={home ? '#top' : '/'}>Kloe Gaye</a>
-      <a className="h-corner" href={`mailto:${EMAIL}`}>Book a call</a>
-
-      {/* Desktop: quiet list on the left */}
-      <nav className="h-side h-noprint" aria-label="Site">
-        <ul>
-          {SECTIONS.map(([l, id]) => (
-            <li key={id}><a href={sec(id)} className={cls(active === id)}>{l}</a></li>
-          ))}
-        </ul>
-        <ul className="h-side__pages">
-          {PAGES.map(([l, h]) => <li key={h}><a href={h} className={cls(page === h)}>{l}</a></li>)}
-        </ul>
+    <header className="h-bar h-noprint">
+      <a className="h-bar__name" href={home ? '#top' : '/'}>Kloe Gaye</a>
+      <nav className="h-bar__links" aria-label="Site">
+        {SECTIONS.map(([l, id]) => (
+          <a key={id} href={sec(id)} className={cls(active === id)}>{l}</a>
+        ))}
+        <span className="h-bar__div" aria-hidden="true" />
+        {PAGES.map(([l, h]) => <a key={h} href={h} className={cls(page === h)}>{l}</a>)}
       </nav>
-
-      {/* Phones/tablets: one row along the top */}
-      <header className="h-top h-noprint">
-        <nav aria-label="Site">
-          {SECTIONS.map(([l, id]) => (
-            <a key={id} href={sec(id)} className={cls(active === id)}>{l}</a>
-          ))}
-          <span className="h-top__div" aria-hidden="true" />
-          {PAGES.map(([l, h]) => <a key={h} href={h} className={cls(page === h)}>{l}</a>)}
-        </nav>
-      </header>
-    </>
+      <a className="h-pill h-pill--dark h-bar__cta" href={`mailto:${EMAIL}`}>Book a call</a>
+    </header>
   );
 }
 

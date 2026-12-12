@@ -18,9 +18,19 @@ const { useState } = React;
 
 function Hero() {
   return (
-    <section id="top" className="h-hero">
-      <h1 className="h-h1">I see you're looking for someone to lead your content strategy. Let me help with that.</h1>
-      <div className="h-facts">
+    <section id="top" className="h-cover">
+      <img className="h-cover__art" src="/images/cover.jpg"
+        srcSet="/images/cover-small.jpg 1000w, /images/cover.jpg 2000w" sizes="100vw"
+        alt="" fetchpriority="high" />
+      <div className="h-cover__inner">
+        <span className="h-chip h-chip--glass">Head of Social Media &middot; Content Strategy Lead</span>
+        <h1 className="h-h1 h-cover__title">I see you&rsquo;re looking for someone to lead your content strategy. Let me help with that.</h1>
+        <div className="h-cover__ctas">
+          <a className="h-pill h-pill--light" href="#work">See my work</a>
+          <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}`}>Book a call</a>
+        </div>
+      </div>
+      <div className="h-cover__facts">
         <div>
           <div className="h-label">Currently</div>
           <p>Leading social media strategy at Ling, an app start-up</p>
@@ -31,7 +41,7 @@ function Hero() {
         </div>
         <div>
           <div className="h-label">Open to</div>
-          <p>Lead roles in 2027,{' '}<br />Freelance clients</p>
+          <p>Lead roles in 2027, freelance clients</p>
         </div>
       </div>
     </section>
@@ -318,8 +328,8 @@ export function Home() {
   return (
     <div className="h-page">
       <Nav page="home" />
+      <Hero />
       <main className="h-main">
-        <Hero />
         <Work />
         <About />
         <Podcast />
