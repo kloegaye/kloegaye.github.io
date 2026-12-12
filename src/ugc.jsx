@@ -157,7 +157,7 @@ function About() {
               and I&rsquo;ve loved telling stories on camera ever since.</p>
             <p>Today I&rsquo;m at Ling, a language-learning app. I joined as a content creator and
               now run our YouTube, Facebook and Instagram, lead a
-              team of three creators, and produce the Tagalog Tea Time podcast. The video ads
+              team of three social media marketers, and produce the Tagalog Tea Time podcast. The video ads
               I&rsquo;ve made have brought in multiple six figures in revenue.</p>
           </div>
           <div className="h-label h-label--gap">What makes my UGC work</div>
