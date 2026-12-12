@@ -48,9 +48,10 @@ function Hero() {
   );
 }
 
-// Homepage shows the first four rows of the shared grid (3 per row);
+// Homepage shows the first 10 pieces of the shared grid (Kloe removed
+// "The UGC program that converts" and the "I'm not an AI" ad here);
 // the UGC page shows all of it.
-const HOME_WORK = WORK.slice(0, 12);
+const HOME_WORK = WORK.slice(0, 10);
 
 function Work() {
   return (

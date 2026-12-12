@@ -87,7 +87,7 @@ Kloe can always say "undo that" and you should revert the last change and republ
 - Pages (each has its own HTML file + entry in `vite.config.js` `rollupOptions.input`):
   - `index.html` → `src/main.jsx` → `src/home/Home.jsx`. Homepage sample work is ONE three-column
     grid with no headings (Kloe's request). The list `WORK` lives in `src/work.jsx` and is shared:
-    the homepage shows only its first four rows (`WORK.slice(0, 12)`), the UGC page shows all of it.
+    the homepage shows only its first 10 pieces (`WORK.slice(0, 10)`), the UGC page shows all of it.
   - `ugc.html` → `src/ugc.jsx` (unlinked from the homepage body, linked in the nav).
   - `projects.html` → `src/projects.jsx`; `cv.html` → `src/cv.jsx` (+ print styles for "Save as PDF").
 - Images go in `public/images/`, videos in `public/reels/`, referenced as `/images/...`. When
