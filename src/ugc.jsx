@@ -8,7 +8,7 @@
 import './ds/tokens/fonts.css';
 import '@fontsource/libre-baskerville/400.css';
 import './home.css';
-import { HIGHLIGHTS, VERTICALS, REELS, ORGANIC_VIDEOS } from './data.jsx';
+import { WORK, WorkItem, ratioHeight } from './work.jsx';
 import { EMAIL, SectionHead, TextLink, LinkTile, DriveTile, VideoTile, Masonry, Nav, Footer } from './home/ui.jsx';
 
 /* ------------------------------------------------------------------ */
@@ -40,46 +40,13 @@ function Hero() {
   );
 }
 
-/* All the reels in one two-column grid, no headings. */
-const UGC_WORK = [
-  { kind: 'image', image: '/images/ugc-hero.png', title: 'Kloe on camera', detail: 'Ling UGC ad', ratio: '4 / 5' },
-  ...HIGHLIGHTS.map((h) => ({ kind: 'drive', driveId: h.driveId, title: h.brand, detail: 'UGC', ratio: '4 / 3' })),
-  ...REELS.map((r) => (r.driveId
-    ? { kind: 'drive', driveId: r.driveId, title: r.title, detail: r.stat || 'Meta Ads', ratio: '4 / 5', label: 'UGC ad' }
-    : { kind: 'video', slug: r.slug, title: r.title, detail: r.stat || 'Meta Ads', ratio: '4 / 5', label: 'UGC ad' })),
-  ...VERTICALS.map((h) => ({ kind: 'drive', driveId: h.driveId, title: h.brand, detail: 'UGC', ratio: '4 / 5' })),
-  ...ORGANIC_VIDEOS.map((h, i) => ({ kind: 'drive', driveId: h.driveId, title: 'Organic', detail: 'Short-form video', ratio: '4 / 5', label: `Organic video ${i + 1}` })),
-];
-// Interleave the groups so the grid mixes formats (UGC, ads, organic).
-const mixed = (() => {
-  const [first, ...rest] = UGC_WORK;
-  const groups = [rest.filter((w) => w.detail === 'UGC'), rest.filter((w) => w.label === 'UGC ad'), rest.filter((w) => w.title === 'Organic')];
-  const out = [first];
-  while (groups.some((g) => g.length)) groups.forEach((g) => { if (g.length) out.push(g.shift()); });
-  return out;
-})();
-const ratioHeight = (w) => { const [a, b] = w.ratio.split('/').map(Number); return b / a; };
-
-function WorkItem({ w }) {
-  if (w.kind === 'image') {
-    return (
-      <div className="h-tile">
-        <div className="h-media" style={{ aspectRatio: w.ratio, cursor: 'default' }}>
-          <img src={w.image} alt="Kloe Gaye on camera in a Ling UGC ad" />
-        </div>
-        <div className="h-cap"><span className="h-cap__title">{w.title}</span><span className="h-cap__sep">/</span><span className="h-cap__detail">{w.detail}</span></div>
-      </div>
-    );
-  }
-  if (w.kind === 'video') return <VideoTile src={`/reels/${w.slug}.mp4`} poster={`/reels/${w.slug}.jpg`} ratio={w.ratio} title={w.title} detail={w.detail} label={w.label} />;
-  return <DriveTile driveId={w.driveId} ratio={w.ratio} title={w.title} detail={w.detail} label={w.label || w.title} />;
-}
+/* Same sample-work grid as the homepage (all of it), from src/work.jsx. */
 
 function Reels() {
   return (
     <section id="reels" className="h-section h-section--first">
-      <Masonry heights={mixed.map(ratioHeight)}>
-        {mixed.map((w, i) => <WorkItem key={i} w={w} />)}
+      <Masonry heights={WORK.map(ratioHeight)}>
+        {WORK.map((w, i) => <WorkItem key={i} w={w} />)}
       </Masonry>
       <p className="h-meta h-meta--after">A selection from 170+ creatives.</p>
     </section>
