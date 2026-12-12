@@ -130,7 +130,7 @@ function CV() {
           <p className="cv-lede">
             Social media lead with 6 years of experience across a global humanitarian organisation (ICRC),
             a language-learning app start-up (Ling) and agency clients in Australia and Singapore. Now leading
-            organic strategy at Ling across five platforms and a team of three social media marketers. Generated multiple six-figures in revenue (in USD) through Meta Ads creatives and wrote
+            organic strategy at Ling across six platforms and a team of three social media marketers. Generated multiple six-figures in revenue (in USD) through Meta Ads creatives and wrote
             the ICRC&rsquo;s global social media branding guidelines. Works on camera and behind it, with
             hands-on skills in video, SEO, App Store Optimization and analytics.
           </p>
