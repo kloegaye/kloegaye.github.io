@@ -296,8 +296,8 @@ function Statement() {
   return (
     <section className="h-section">
       <div className="h-label">The way I work</div>
-      <p className="h-statement">Great content isn&rsquo;t made. It is researched, planned, produced, and analysed again
-        and again into a repeatable format.</p>
+      <p className="h-statement">Good content is made. Great content is researched, planned, produced, and analysed
+        again and again into a repeatable format.</p>
       <div className="h-stats">
         {stats.map(([v, l]) => (
           <div key={l}><div className="h-stat">{v}</div><p>{l}</p></div>
