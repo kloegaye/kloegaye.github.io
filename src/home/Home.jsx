@@ -163,7 +163,7 @@ const SERVICES = [
       'Ran the social pages of seven Australian small and medium businesses on Facebook and LinkedIn.',
     ],
     tools: ['Hootsuite', 'Vista Social', 'Canva', 'Claude'] },
-  { title: 'Short & long-form video',
+  { title: 'Video Content',
     body: 'Reels, shorts and YouTube videos: scripted, shot, edited and scheduled.',
     wins: [
       'Generated multiple six-figure revenue in USD from Meta Ads video creatives.',
@@ -188,7 +188,7 @@ const SERVICES = [
       'Planned Facebook and Instagram content for consumer brands in Singapore.',
     ],
     tools: ['Hootsuite', 'Vista Social', 'Claude'] },
-  { title: 'Marketing data & analytics',
+  { title: 'Data & Analytics',
     body: 'Dashboards that track reach, saves, retention and conversion.',
     wins: [
       'Ran App Store Optimization on iOS and Android, including custom store listings for the UK and Australia.',
