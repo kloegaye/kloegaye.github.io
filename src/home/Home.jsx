@@ -35,7 +35,7 @@ function Hero() {
       <div className="h-cover__facts">
         <div>
           <div className="h-label">Currently</div>
-          <p>Leading social media strategy at Ling, an app start-up</p>
+          <p>Leading a team of three for the Social Media strategy at Ling</p>
         </div>
         <div>
           <div className="h-label">Previously</div>
