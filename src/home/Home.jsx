@@ -19,7 +19,7 @@ const { useState } = React;
 function Hero() {
   return (
     <section id="top" className="h-hero">
-      <h1 className="h-h1">I am Kloe Gaye. I make content people remember.</h1>
+      <h1 className="h-h1">I see you're looking for someone to lead your content strategy. Let me help with that.</h1>
       <div className="h-facts">
         <div>
           <div className="h-label">Currently</div>
