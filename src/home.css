@@ -645,3 +645,6 @@ a.h-tile:hover .h-media img,
 @media (max-width: 1023px) {
   .h-media--photo { aspect-ratio: 2 / 3; max-width: 420px; }
 }
+
+/* cover headline: last sentence in the accent colour, italic */
+.h-cover__em { font-style: italic; color: #c4d3ff; }   /* light tint of the accent, readable on the painting */

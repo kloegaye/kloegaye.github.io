@@ -24,7 +24,7 @@ function Hero() {
         alt="" fetchpriority="high" />
       <div className="h-cover__inner">
         <span className="h-chip h-chip--glass">Social Media Team Lead &bull; UGC Content Creator</span>
-        <h1 className="h-h1 h-cover__title">I see you&rsquo;re looking for someone to lead your content strategy. Let me help with that.</h1>
+        <h1 className="h-h1 h-cover__title">I see you&rsquo;re looking for someone to lead your content strategy. <em className="h-cover__em">Let me help with that.</em></h1>
         <div className="h-cover__ctas">
           <a className="h-pill h-pill--light" href="#work">See my work</a>
           <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}?subject=Book%20a%20call`}>Book a call</a>
