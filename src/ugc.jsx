@@ -6,8 +6,8 @@
 // the link".
 
 import './ds/tokens/fonts.css';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/sorts-mill-goudy/400.css';
+import '@fontsource/sorts-mill-goudy/400-italic.css';
 import './home.css';
 import { WORK, WorkItem, ratioHeight } from './work.jsx';
 import { EMAIL, SectionHead, TextLink, LinkTile, DriveTile, VideoTile, Masonry, Nav, Footer } from './home/ui.jsx';

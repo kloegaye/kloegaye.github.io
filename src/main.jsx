@@ -8,8 +8,8 @@
 // use the dark design-system components that the other pages use.
 
 import './ds/tokens/fonts.css';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/sorts-mill-goudy/400.css';
+import '@fontsource/sorts-mill-goudy/400-italic.css';
 import './home.css';
 import { Home } from './home/Home.jsx';
 

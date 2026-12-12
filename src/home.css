@@ -3,7 +3,7 @@
    Dec 2026 redesign, modelled on diabrowser.com: a full-bleed
    painted cover (Van Gogh, Wheat Field behind Saint-Paul), soft
    frosted-glass panels, generous rounded corners, pill buttons,
-   a floating pill nav. Serif headlines (Newsreader, close to Dia's serif), sans
+   a floating pill nav. Serif headlines (Sorts Mill Goudy, Kloe's pick: free stand-in for Gascogne Serial), sans
    text (Aileron), one cornflower-blue accent taken from the cover.
    ============================================================ */
 
@@ -20,7 +20,7 @@
   --h-r: 20px;               /* tile / card corner radius */
   --h-r-lg: 28px;
   --h-shadow: 0 1px 2px rgba(30, 40, 70, 0.04), 0 12px 32px -12px rgba(30, 40, 70, 0.14);
-  --h-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --h-serif: 'Sorts Mill Goudy', Georgia, 'Times New Roman', serif;
   --h-sans: 'Aileron', 'Helvetica Neue', Arial, sans-serif;
   --h-pad: 24px;
   --h-max: 1040px;           /* content width */
@@ -648,3 +648,5 @@ a.h-tile:hover .h-media img,
 
 /* cover headline: last sentence in the accent colour, italic */
 .h-cover__em { font-style: italic; color: #f6e36a; }   /* same yellow as the Services panel titles */
+/* Sorts Mill Goudy defaults to old-style figures; keep numbers level */
+.h-stat, .h-win__side, .h-h1, .h-h2, .h-statement { font-variant-numeric: lining-nums; }

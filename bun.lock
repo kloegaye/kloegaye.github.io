@@ -5,7 +5,7 @@
     "": {
       "name": "kloegaye-portfolio",
       "dependencies": {
-        "@fontsource-variable/newsreader": "^5.3.1",
+        "@fontsource/sorts-mill-goudy": "^5.3.1",
       },
       "devDependencies": {
         "vite": "^8.3.1",
@@ -13,7 +13,7 @@
     },
   },
   "packages": {
-    "@fontsource-variable/newsreader": ["@fontsource-variable/newsreader@5.3.1", "", {}, "sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A=="],
+    "@fontsource/sorts-mill-goudy": ["@fontsource/sorts-mill-goudy@5.3.1", "", {}, "sha512-Kn8b5x849iZ7zi771rwLXpjPmutJ8+U6bUu+PqHa5xURrPEiDkMaGO3Ac4hWOha+EhsdQCv/YO7pXicYHzQ2cg=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.151.0", "", {}, "sha512-J1yXrIlNDZVzE3ada310xeAw7nH8yCAyLPuUIsjKatFPmfn5bS1oW+cM+QsGOtVWd5nhSpbwZWx/rue+r5Z+PA=="],
 
