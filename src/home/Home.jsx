@@ -199,7 +199,8 @@ const SERVICES = [
   { title: 'Teams & schedules',
     body: 'Hiring, training and managing freelancers and the production schedule.',
     wins: [
-      'Led a team of three freelance creators producing content for every Ling profile.',
+      'Led a team of social media marketers producing content for every Ling profile across six channels.',
+      'Hired freelance creators and video editors to scale Ling’s content production.',
       'Trained the ICRC’s Global Communications staff in social media video and graphics.',
     ],
     tools: ['Vista Social', 'Hootsuite', 'Claude'] },
