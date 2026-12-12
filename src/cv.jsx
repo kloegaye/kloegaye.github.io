@@ -6,7 +6,8 @@
 // paper version.
 
 import './ds/tokens/fonts.css';
-import '@fontsource/libre-baskerville/400.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 import './home.css';
 import './cv.css';
 import { EMAIL, TextLink, Nav, Footer } from './home/ui.jsx';

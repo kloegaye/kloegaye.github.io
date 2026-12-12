@@ -5,7 +5,8 @@
 // (blockquote + embed.js); without the script they fall back to plain links.
 
 import './ds/tokens/fonts.css';
-import '@fontsource/libre-baskerville/400.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 import './home.css';
 import { EMAIL, SPOTIFY_URL, POLITIS_YT_URL, SectionHead, TextLink, LinkTile, Nav, Footer } from './home/ui.jsx';
 

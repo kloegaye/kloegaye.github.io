@@ -76,7 +76,7 @@ Kloe can always say "undo that" and you should revert the last change and republ
   a floating frosted pill nav (`.h-bar`) on every page, white cards for quotes/services/stats, and a
   painted contact card. Services (right after About) is a numbered list + browser-window panel
   (`.h-svc*`, `.h-win*`), modelled on Dia's "reads between the tabs" block. Accent is cornflower blue. Underneath: grainy
-  off-white page, Libre Baskerville serif headings (`@fontsource/libre-baskerville`), Aileron sans
+  off-white page, Newsreader serif headings (`@fontsource-variable/newsreader`, opsz; chosen to match Dia's serif), Aileron sans
   (self-hosted, `src/ds/tokens/fonts.css`), media tiles with a
   "Title / detail" caption, floating top pill nav.
   - All styles: `src/home.css` (classes `.h-*`, tokens `--h-*` on `:root`). CV extras: `src/cv.css`.
