@@ -208,6 +208,8 @@ body::before {
   margin-top: 24px;
   text-shadow: 0 2px 24px rgba(15, 25, 60, 0.35);
 }
+.h-pill__sep { width: 1px; height: 16px; margin: 0 12px; background: rgba(255, 255, 255, 0.45); }
+.h-pill__email { opacity: 0.9; }
 .h-cover__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 .h-cover__facts {
   display: grid;

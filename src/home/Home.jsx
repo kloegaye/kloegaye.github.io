@@ -23,11 +23,13 @@ function Hero() {
         srcSet="/images/cover-small.jpg 1000w, /images/cover.jpg 2000w" sizes="100vw"
         alt="" fetchpriority="high" />
       <div className="h-cover__inner">
-        <span className="h-chip h-chip--glass">Head of Social Media &middot; Content Strategy Lead</span>
+        <span className="h-chip h-chip--glass">Social Media Team Lead &bull; UGC Content Creator</span>
         <h1 className="h-h1 h-cover__title">I see you&rsquo;re looking for someone to lead your content strategy. Let me help with that.</h1>
         <div className="h-cover__ctas">
           <a className="h-pill h-pill--light" href="#work">See my work</a>
-          <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}`}>Book a call</a>
+          <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}?subject=Book%20a%20call`}>
+            Book a call<span className="h-pill__sep" aria-hidden="true" /><span className="h-pill__email">{EMAIL}</span>
+          </a>
         </div>
       </div>
       <div className="h-cover__facts">

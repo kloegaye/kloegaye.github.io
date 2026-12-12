@@ -241,7 +241,7 @@ function Nav({ page = 'home' }) {
         <span className="h-bar__div" aria-hidden="true" />
         {PAGES.map(([l, h]) => <a key={h} href={h} className={cls(page === h)}>{l}</a>)}
       </nav>
-      <a className="h-pill h-pill--dark h-bar__cta" href={`mailto:${EMAIL}`}>Book a call</a>
+      <a className="h-pill h-pill--dark h-bar__cta" href={`mailto:${EMAIL}?subject=Book%20a%20call`} title={EMAIL}>Book a call</a>
     </header>
   );
 }
