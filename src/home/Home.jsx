@@ -27,9 +27,7 @@ function Hero() {
         <h1 className="h-h1 h-cover__title">I see you&rsquo;re looking for someone to lead your content strategy. Let me help with that.</h1>
         <div className="h-cover__ctas">
           <a className="h-pill h-pill--light" href="#work">See my work</a>
-          <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}?subject=Book%20a%20call`}>
-            Book a call<span className="h-pill__sep" aria-hidden="true" /><span className="h-pill__email">{EMAIL}</span>
-          </a>
+          <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}?subject=Book%20a%20call`}>Book a call</a>
         </div>
       </div>
       <div className="h-cover__facts">
