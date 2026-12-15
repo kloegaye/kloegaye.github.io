@@ -36,16 +36,16 @@ function Hero() {
       </div>
       <div className="h-cover__facts">
         <div>
-          <div className="h-label">Currently creating for</div>
-          <p>Ling, the language-learning app, 10M+ downloads</p>
+          <div className="h-label">Created for</div>
+          <p>Thailand-based businesses like Ling, Monsoon Tea, Matter Makers</p>
         </div>
         <div>
           <div className="h-label">Based in</div>
-          <p>Chiang Mai, Thailand, working remotely</p>
+          <p>Chiang Mai, Thailand (remote)</p>
         </div>
         <div>
           <div className="h-label">Open to</div>
-          <p>New clients</p>
+          <p>New clients, based anywhere (Tech, Food and Bev, Motorcycle industries, etc)</p>
         </div>
       </div>
     </section>
