@@ -137,9 +137,6 @@ function CaseStudy() {
       <div className="h-svc__head">
         <div className="h-label">Case study &middot; Ling &middot; Meta Ads 2025&ndash;26</div>
         <h2 className="h-h2 h-svc__title">One hook, tested to scale</h2>
-        <p className="h-lede">The &ldquo;native speaker reacts to your accent&rdquo; hook became one of the
-          account&rsquo;s top earners. I cut it across 8+ languages and ad angles, then let spend follow the
-          winners.</p>
       </div>
       <div className="h-svc__grid">
         <ol className="h-svc__list">
