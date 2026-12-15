@@ -190,7 +190,7 @@ function About() {
 
 const RECS = [
   {
-    name: 'Math Saliva', img: null,
+    name: 'Math Saliva', img: '/images/math-saliva.jpg',
     role: 'Studiolo Books · UGC client',
     quote: <>Kloe is unlike any other UGC creator. She&rsquo;s efficient and creative, but she&rsquo;s also a
       sensitive poet, a woman of passion and principles who knows how to bring her ideas to life. I love her
