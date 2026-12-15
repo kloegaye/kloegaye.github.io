@@ -23,7 +23,7 @@ function Hero() {
         alt="" fetchpriority="high" />
       <div className="h-cover__inner">
         <span className="h-chip h-chip--glass">Social Media Manager &bull; UGC Creator</span>
-        <h1 className="h-h1 h-cover__title">Social that <em className="h-cover__em">actually feels social.</em></h1>
+        <h1 className="h-h1 h-cover__title">There&rsquo;s a way your content can drive sales, not just brand awareness. <em className="h-cover__em">Let me help with that.</em></h1>
         <p className="h-cover__lede">
           I&rsquo;m Kloe, a full-service social media manager and on-camera creator. I run your
           socials end to end: strategy, content calendars, scripting, shooting, editing, posting,
