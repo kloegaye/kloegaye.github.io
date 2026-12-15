@@ -51,7 +51,7 @@ function Hero() {
 
 function Reels() {
   return (
-    <section id="reels" className="h-section h-section--tight">
+    <section id="reels" className="h-section">
       <Masonry heights={WORK.map(ratioHeight)}>
         {WORK.map((w, i) => <WorkItem key={i} w={w} />)}
       </Masonry>
@@ -286,9 +286,9 @@ function UGC() {
       <Hero />
       <main className="h-main">
         <Results />
-        <Reels />
         <CaseStudy />
         <Formats />
+        <Reels />
         <About />
         <Testimonial />
         <Contact />
