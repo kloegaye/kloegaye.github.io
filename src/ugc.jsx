@@ -98,7 +98,6 @@ const CASES = [
     body: 'The same native-speaker hook, framed as beginner versus expert.',
     points: ['11% of all purchases from a single creative.', 'Proof the hook kept converting in a new format.'] },
 ];
-const CASE_CROPS = ['30% 20%', '80% 55%', '15% 75%', '60% 10%'];
 
 function CasePanel({ c, i }) {
   return (
@@ -116,10 +115,6 @@ function CasePanel({ c, i }) {
             <DriveTile key={c.driveId} driveId={c.driveId} ratio="9 / 16" label={`the ${c.title} ad`} />
           </div>
           <div className="h-case__info">
-            <div className="h-win__art h-win__art--irises" style={{ backgroundPosition: CASE_CROPS[i % CASE_CROPS.length] }}>
-              <h3>{c.title}</h3>
-            </div>
-            <p className="h-win__note">{c.body}</p>
             <div className="h-case__stats">
               <div><div className="h-stat">{c.share}</div><p>Share of purchases</p></div>
               <div><div className="h-stat">{c.purchases}</div><p>Purchases</p></div>
@@ -128,7 +123,6 @@ function CasePanel({ c, i }) {
               <p className="h-win__kicker">What worked</p>
               <ul>{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
             </div>
-            <p className="h-win__credit">Irises, Vincent van Gogh, 1889. Oil on canvas</p>
           </div>
         </div>
       </div>
