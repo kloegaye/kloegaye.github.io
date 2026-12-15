@@ -82,8 +82,8 @@ function Results() {
  * numbered list on the left, and a browser-window panel on the right with the
  * ad itself (Drive video) and its numbers. On phones the panel sits under the
  * open item. Numbers: share of the 14,000+ purchases from Kloe's on-camera
- * creatives, Meta Ads, Jan 2025 - Sep 2026. Native Thai = three cuts of the
- * same hook added together (12% + 11% + 8%; 1,650+ + 1,550+ + 1,150+). */
+ * creatives, Meta Ads, Jan 2025 - Sep 2026. Each ad is listed on its own
+ * (Kloe: don't combine them). */
 const CASES = [
   { title: 'Leave Duolingo', driveId: '1OZGOSytlmbtSSg_q3ybA12vBHuudvNmj', share: '22%', purchases: '3,150+',
     body: 'A competitor-switch story: why I left Duolingo for Ling. It reframes the category and wins the comparison.',
@@ -91,11 +91,14 @@ const CASES = [
   { title: 'Sound Like a Native', driveId: '1zQQ0EpAzYGqExW22Hp7JYx77ZEwxRpIT', share: '15%', purchases: '2,150+',
     body: 'An accent-coaching hook: the promise of sounding like a local, not a textbook.',
     points: ['Re-cut for Filipino and Khmer audiences.', 'Second-highest share of purchases on the account.'] },
-  { title: 'Native Thai', driveId: '1-tuUNtnCw1icCsLY2IYs-9dq43p2QICV', share: '31%', purchases: '4,350+',
-    body: '“A native reacts to your accent”: one hook, cut three ways and across 8+ languages.',
-    points: ['Flagship cut: 12% of purchases, 1,650+.', 'Native Thai × Tagalog remix: 11%, 1,550+.', 'Native Thai EN-TH, the tightest edit with the best sustained ROAS: 8%, 1,150+.'] },
+  { title: 'Sound Like a Native Thai', driveId: '1z_W7Y3N5T19RBeHpf1QDDcJghNcLHVFN', share: '12%', purchases: '1,650+',
+    body: 'The flagship “a native reacts to your accent” hook, made for Thai learners.',
+    points: ['12% of all purchases from a single creative.', 'The hook was then re-cut across 8+ languages.'] },
+  { title: 'Beginner vs Expert Thai', driveId: '1-tuUNtnCw1icCsLY2IYs-9dq43p2QICV', share: '11%', purchases: '1,550+',
+    body: 'The same native-speaker hook, framed as beginner versus expert.',
+    points: ['11% of all purchases from a single creative.', 'Proof the hook kept converting in a new format.'] },
 ];
-const CASE_CROPS = ['30% 20%', '80% 55%', '15% 75%'];
+const CASE_CROPS = ['30% 20%', '80% 55%', '15% 75%', '60% 10%'];
 
 function CasePanel({ c, i }) {
   return (
@@ -142,7 +145,7 @@ function CaseStudy() {
         <h2 className="h-h2 h-svc__title">One hook, tested to scale</h2>
         <p className="h-lede">The &ldquo;native speaker reacts to your accent&rdquo; hook became one of the
           account&rsquo;s top earners. I cut it across 8+ languages and ad angles, then let spend follow the
-          winners: the three Native Thai cuts alone drove 4,350+ purchases.</p>
+          winners.</p>
       </div>
       <div className="h-svc__grid">
         <ol className="h-svc__list">
