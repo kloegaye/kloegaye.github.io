@@ -196,26 +196,27 @@ function About() {
         </div>
         <div>
           <div className="h-label">About</div>
-          <h2 className="h-h2">Creator and the strategist reading the dashboard.</h2>
+          <h2 className="h-h2">On-camera creator and behind-the-scenes analyst</h2>
           <div className="h-prose">
             <p>Hi, I&rsquo;m Kloe! I&rsquo;ve spent seven years making content for all kinds of
               brands, from the ICRC&rsquo;s global channels to small businesses in Australia and
-              consumer brands in Singapore. It started with broadcast training at CNN Philippines,
-              and I&rsquo;ve loved telling stories on camera ever since.</p>
+              consumer brands in Singapore. I started out writing business stories for a program on
+              CNN Philippines.</p>
             <p>Today I&rsquo;m at Ling, a language-learning app. I joined as a content creator and
-              now run our YouTube, Facebook and Instagram, lead a
-              team of three social media marketers, and produce the Tagalog Tea Time podcast. The video ads
+              now run our social media strategy across six platforms, lead a
+              team of four creators, and produce the Tagalog Tea Time podcast. The video ads
               I&rsquo;ve made have brought in multiple six figures in revenue.</p>
           </div>
           <div className="h-label h-label--gap">What makes my UGC work</div>
           <ul className="h-bullets">
             <li><b>I&rsquo;m on camera and in the analytics.</b> I know why a hook lands, what a good
               ROAS looks like, and how to iterate a concept until it scales.</li>
-            <li><b>Broadcast-trained delivery.</b> Natural, trustworthy presenting that feels like a
-              friend&rsquo;s recommendation, not an ad.</li>
-            <li><b>One person, brief to final cut.</b> I write, shoot and edit myself, so ideas become
-              paid-ready creatives fast.</li>
-            <li><b>Built for many markets.</b> One winning hook, re-cut across 8+ languages.</li>
+            <li><b>Formally trained delivery.</b> I studied broadcast journalism, audio presentation
+              (radio, voice over), and theatre before exploring content creation.</li>
+            <li><b>Team of one.</b> I can write, shoot and edit myself, so ideas become paid-ready
+              creatives fast.</li>
+            <li><b>Appeal to T1 and Western audiences.</b> I know how to reach high-paying Western
+              audiences, which I&rsquo;ve done for every single one of my clients.</li>
           </ul>
           <div className="h-meta">7 yrs in social <span>/</span> On-camera + editor <span>/</span> Analytics-led <span>/</span> Multilingual</div>
         </div>
