@@ -51,7 +51,7 @@ function Hero() {
 
 function Reels() {
   return (
-    <section id="reels" className="h-section h-section--first">
+    <section id="reels" className="h-section h-section--tight">
       <Masonry heights={WORK.map(ratioHeight)}>
         {WORK.map((w, i) => <WorkItem key={i} w={w} />)}
       </Masonry>
@@ -68,14 +68,11 @@ function Results() {
     ['170+', 'UGC creatives written, shot & tested'],
   ];
   return (
-    <section id="results" className="h-section">
+    <section id="results" className="h-section h-section--first">
       <div className="h-label">The numbers</div>
-      <p className="h-statement">There&rsquo;s no guessing here. I ship, test, and scale what converts.</p>
+      <p className="h-statement">There&rsquo;s no guessing here.</p>
       <div className="h-stats">
         {stats.map(([v, l]) => <div key={l}><div className="h-stat">{v}</div><p>{l}</p></div>)}
-      </div>
-      <div className="h-meta">
-        Thai <span>/</span> Tagalog <span>/</span> Khmer <span>/</span> Cebuano <span>/</span> Filipino <span>/</span> and more: native accents that convert
       </div>
     </section>
   );
@@ -299,8 +296,8 @@ function UGC() {
       <Nav page="/ugc.html" />
       <Hero />
       <main className="h-main">
-        <Reels />
         <Results />
+        <Reels />
         <CaseStudy />
         <Formats />
         <About />
