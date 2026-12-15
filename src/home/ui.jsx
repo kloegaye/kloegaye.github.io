@@ -67,6 +67,26 @@ function SectionHead({ label, title, lede }) {
   );
 }
 
+/* "Book a call": opens an email to Kloe, and also copies her address and
+ * shows it in a small note, for visitors with no mail app set up. */
+function BookCall({ className, subject = 'Book a call', children = 'Book a call', tabIndex }) {
+  const [shown, setShown] = useState(false);
+  const timer = useRef(null);
+  const onClick = () => {
+    try { navigator.clipboard && navigator.clipboard.writeText(EMAIL).catch(() => {}); } catch (e) { /* ignore */ }
+    setShown(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setShown(false), 4000);
+  };
+  return (
+    <>
+      <a className={className} href={`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`} title={EMAIL} tabIndex={tabIndex} onClick={onClick}>{children}</a>
+      {shown && ReactDOM.createPortal(
+        <div className="h-toast" role="status">Email me at <b>{EMAIL}</b> <span>(copied)</span></div>, document.body)}
+    </>
+  );
+}
+
 /* Play/pause on keyboard for role="button" tiles */
 const onKey = (fn) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } };
 
@@ -241,7 +261,7 @@ function Nav({ page = 'home' }) {
         <span className="h-bar__div" aria-hidden="true" />
         {PAGES.map(([l, h]) => <a key={h} href={h} className={cls(page === h)}>{l}</a>)}
       </nav>
-      <a className="h-pill h-pill--dark h-bar__cta" href={`mailto:${EMAIL}?subject=Book%20a%20call`} title={EMAIL}>Book a call</a>
+      <BookCall className="h-pill h-pill--dark h-bar__cta" />
     </header>
   );
 }
@@ -260,4 +280,4 @@ function Footer() {
   );
 }
 
-export { EMAIL, SPOTIFY_URL, POLITIS_YT_URL, PlayIcon, Caption, TextLink, SectionHead, LinkTile, DriveTile, VideoTile, YouTubeTile, ReelTile, Masonry, Nav, Footer };
+export { EMAIL, BookCall, SPOTIFY_URL, POLITIS_YT_URL, PlayIcon, Caption, TextLink, SectionHead, LinkTile, DriveTile, VideoTile, YouTubeTile, ReelTile, Masonry, Nav, Footer };

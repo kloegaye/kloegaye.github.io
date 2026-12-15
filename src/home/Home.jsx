@@ -8,7 +8,7 @@
 
 import { WORK, WorkItem, ratioHeight } from '../work.jsx';
 
-import { EMAIL, SPOTIFY_URL, POLITIS_YT_URL, PlayIcon, Caption, TextLink, SectionHead, LinkTile, DriveTile, VideoTile, YouTubeTile, ReelTile, Masonry, Nav, Footer } from './ui.jsx';
+import { EMAIL, BookCall, SPOTIFY_URL, POLITIS_YT_URL, PlayIcon, Caption, TextLink, SectionHead, LinkTile, DriveTile, VideoTile, YouTubeTile, ReelTile, Masonry, Nav, Footer } from './ui.jsx';
 
 const { useState } = React;
 
@@ -27,7 +27,7 @@ function Hero() {
         <h1 className="h-h1 h-cover__title">I see you&rsquo;re looking for someone to lead your content strategy. <em className="h-cover__em">Let me help with that.</em></h1>
         <div className="h-cover__ctas">
           <a className="h-pill h-pill--light" href="#work">See my work</a>
-          <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}?subject=Book%20a%20call`}>Book a call</a>
+          <BookCall className="h-pill h-pill--glass" />
         </div>
       </div>
       <div className="h-cover__facts">
@@ -221,7 +221,7 @@ function ServicePanel({ s, i }) {
       <div className="h-win__bar" aria-hidden="true">
         <span className="h-win__nav">&lsaquo;</span><span className="h-win__nav">&rsaquo;</span>
         <span className="h-win__crumb"><span>Kloe Gaye /</span> {s.title}</span>
-        <a className="h-win__btn" href={`mailto:${EMAIL}?subject=${encodeURIComponent(s.title)}`} tabIndex={-1}>Book a call</a>
+        <BookCall className="h-win__btn" subject={s.title} tabIndex={-1} />
       </div>
       <div className="h-win__body">
         <span className="h-win__side h-win__side--l" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(SERVICES.length).padStart(2, '0')}</span>

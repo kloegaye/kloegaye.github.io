@@ -10,7 +10,7 @@ import '@fontsource/sorts-mill-goudy/400.css';
 import '@fontsource/sorts-mill-goudy/400-italic.css';
 import './home.css';
 import { WORK, WorkItem, ratioHeight } from './work.jsx';
-import { EMAIL, SectionHead, TextLink, LinkTile, DriveTile, VideoTile, Masonry, Nav, Footer } from './home/ui.jsx';
+import { EMAIL, BookCall, SectionHead, TextLink, LinkTile, DriveTile, VideoTile, Masonry, Nav, Footer } from './home/ui.jsx';
 
 /* ------------------------------------------------------------------ */
 
@@ -31,7 +31,7 @@ function Hero() {
         </p>
         <div className="h-cover__ctas">
           <a className="h-pill h-pill--light" href="#reels">See my work</a>
-          <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}?subject=Book%20a%20call`}>Book a call</a>
+          <BookCall className="h-pill h-pill--glass" />
         </div>
       </div>
       <div className="h-cover__facts">

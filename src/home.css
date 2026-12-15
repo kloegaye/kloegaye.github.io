@@ -681,3 +681,15 @@ a.h-tile:hover .h-media img,
 }
 .h-rec__name { font-weight: 400; color: var(--h-ink); }
 .h-table-wrap--card + .h-meta { margin-top: 16px; }
+
+/* "Book a call" note: shows Kloe's email after a click */
+.h-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60;
+  max-width: calc(100% - 32px); box-sizing: border-box; width: max-content; padding: 12px 20px; border-radius: 18px; line-height: 1.4;
+  background: var(--h-ink); color: #fff; font-size: 15px; text-align: center;
+  box-shadow: 0 12px 32px -10px rgba(20, 30, 60, 0.45); animation: h-toast-in .3s var(--h-ease) both;
+}
+.h-toast b { font-weight: 400; border-bottom: 1px solid rgba(255, 255, 255, 0.5); }
+.h-toast span { color: rgba(255, 255, 255, 0.6); }
+@keyframes h-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+@media (max-width: 640px) { .h-toast span { display: none; } }
