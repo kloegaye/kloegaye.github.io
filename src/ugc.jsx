@@ -24,11 +24,6 @@ function Hero() {
       <div className="h-cover__inner">
         <span className="h-chip h-chip--glass">Social Media Manager &bull; UGC Creator</span>
         <h1 className="h-h1 h-cover__title">There&rsquo;s a way your content can drive sales, not just brand awareness. <em className="h-cover__em">Let me help with that.</em></h1>
-        <p className="h-cover__lede">
-          I&rsquo;m Kloe, a full-service social media manager and on-camera creator. I run your
-          socials end to end: strategy, content calendars, scripting, shooting, editing, posting,
-          community and paid ads. Native-feeling content that grows your audience and drives real purchases.
-        </p>
         <div className="h-cover__ctas">
           <a className="h-pill h-pill--light" href="#reels">See my work</a>
           <BookCall className="h-pill h-pill--glass" />
@@ -86,36 +81,91 @@ function Results() {
   );
 }
 
-const CASE_ROWS = [
-  { concept: 'Leave Duolingo', variants: 'Competitor-switch narrative, AI iteration', share: '22%', purchases: '3,150+' },
-  { concept: 'Sound Like a Native', variants: 'Accent-coaching hook, Filipino & Khmer cuts', share: '15%', purchases: '2,150+' },
-  { concept: 'Native Thai (flagship)', variants: '“A native reacts to your accent”, 8+ language cuts', share: '12%', purchases: '1,650+' },
-  { concept: 'Native Thai × Tagalog', variants: 'Cross-language remix of the winning hook', share: '11%', purchases: '1,550+' },
-  { concept: 'Native Thai EN-TH', variants: 'Tightest edit, best sustained ROAS', share: '8%', purchases: '1,150+' },
+/* Case study, laid out like the homepage's Services block: the concepts as a
+ * numbered list on the left, and a browser-window panel on the right with the
+ * ad itself (Drive video) and its numbers. On phones the panel sits under the
+ * open item. Numbers: share of the 14,000+ purchases from Kloe's on-camera
+ * creatives, Meta Ads, Jan 2025 - Sep 2026. Native Thai = three cuts of the
+ * same hook added together (12% + 11% + 8%; 1,650+ + 1,550+ + 1,150+). */
+const CASES = [
+  { title: 'Leave Duolingo', driveId: '1OZGOSytlmbtSSg_q3ybA12vBHuudvNmj', share: '22%', purchases: '3,150+',
+    body: 'A competitor-switch story: why I left Duolingo for Ling. It reframes the category and wins the comparison.',
+    points: ['The single biggest earner: more than a fifth of all purchases.', 'Iterated with AI-assisted variations of the winning cut.'] },
+  { title: 'Sound Like a Native', driveId: '1zQQ0EpAzYGqExW22Hp7JYx77ZEwxRpIT', share: '15%', purchases: '2,150+',
+    body: 'An accent-coaching hook: the promise of sounding like a local, not a textbook.',
+    points: ['Re-cut for Filipino and Khmer audiences.', 'Second-highest share of purchases on the account.'] },
+  { title: 'Native Thai', driveId: '1-tuUNtnCw1icCsLY2IYs-9dq43p2QICV', share: '31%', purchases: '4,350+',
+    body: '“A native reacts to your accent”: one hook, cut three ways and across 8+ languages.',
+    points: ['Flagship cut: 12% of purchases, 1,650+.', 'Native Thai × Tagalog remix: 11%, 1,550+.', 'Native Thai EN-TH, the tightest edit with the best sustained ROAS: 8%, 1,150+.'] },
 ];
+const CASE_CROPS = ['30% 20%', '80% 55%', '15% 75%'];
+
+function CasePanel({ c, i }) {
+  return (
+    <div className="h-win h-win--case" aria-live="polite">
+      <div className="h-win__bar" aria-hidden="true">
+        <span className="h-win__nav">&lsaquo;</span><span className="h-win__nav">&rsaquo;</span>
+        <span className="h-win__crumb"><span>Ling / Meta Ads /</span> {c.title}</span>
+        <BookCall className="h-win__btn" subject={`UGC like "${c.title}"`} tabIndex={-1} />
+      </div>
+      <div className="h-win__body">
+        <span className="h-win__side h-win__side--l" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(CASES.length).padStart(2, '0')}</span>
+        <span className="h-win__side h-win__side--r" aria-hidden="true">Case study</span>
+        <div className="h-case">
+          <div className="h-case__video">
+            <DriveTile key={c.driveId} driveId={c.driveId} ratio="9 / 16" label={`the ${c.title} ad`} />
+          </div>
+          <div className="h-case__info">
+            <div className="h-win__art h-win__art--irises" style={{ backgroundPosition: CASE_CROPS[i % CASE_CROPS.length] }}>
+              <h3>{c.title}</h3>
+            </div>
+            <p className="h-win__note">{c.body}</p>
+            <div className="h-case__stats">
+              <div><div className="h-stat">{c.share}</div><p>Share of purchases</p></div>
+              <div><div className="h-stat">{c.purchases}</div><p>Purchases</p></div>
+            </div>
+            <div className="h-win__card h-win__card--stack">
+              <p className="h-win__kicker">What worked</p>
+              <ul>{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+            <p className="h-win__credit">Irises, Vincent van Gogh, 1889. Oil on canvas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function CaseStudy() {
+  const [open, setOpen] = React.useState(0);
   return (
-    <section className="h-section">
-      <SectionHead label="Case study · Ling · Meta Ads 2025–26" title="One hook, tested to scale"
-        lede="The “native speaker reacts to your accent” hook became one of the account’s top earners. I cut it across 8+ languages and ad angles, then let spend follow the winners: the Native Thai cuts alone drove 4,400+ purchases." />
-      <div className="h-table-wrap h-table-wrap--card">
-        <table className="h-table">
-          <thead>
-            <tr><th>Creative concept</th><th>Share of purchases</th><th>Purchases</th></tr>
-          </thead>
-          <tbody>
-            {CASE_ROWS.map((r) => (
-              <tr key={r.concept}>
-                <td><span className="h-table__name">{r.concept}</span><small>{r.variants}</small></td>
-                <td className="h-table__accent">{r.share}</td>
-                <td>{r.purchases}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <section id="case-study" className="h-section h-svc">
+      <div className="h-svc__head">
+        <div className="h-label">Case study &middot; Ling &middot; Meta Ads 2025&ndash;26</div>
+        <h2 className="h-h2 h-svc__title">One hook, tested to scale</h2>
+        <p className="h-lede">The &ldquo;native speaker reacts to your accent&rdquo; hook became one of the
+          account&rsquo;s top earners. I cut it across 8+ languages and ad angles, then let spend follow the
+          winners: the three Native Thai cuts alone drove 4,350+ purchases.</p>
       </div>
-      <p className="h-meta">
+      <div className="h-svc__grid">
+        <ol className="h-svc__list">
+          {CASES.map((c, i) => {
+            const on = open === i;
+            return (
+              <li key={c.title} className={`h-svc__item${on ? ' is-open' : ''}`}>
+                <button className="h-svc__btn" aria-expanded={on} onClick={() => setOpen(i)}>
+                  <span className="h-svc__ix">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="h-svc__name">{c.title}</span>
+                </button>
+                <div className="h-svc__more"><div><p>{c.share} of purchases &middot; {c.purchases} purchases</p></div></div>
+                {on && <div className="h-svc__inline"><CasePanel c={c} i={i} /></div>}
+              </li>
+            );
+          })}
+        </ol>
+        <div className="h-svc__stage"><CasePanel key={open} c={CASES[open]} i={open} /></div>
+      </div>
+      <p className="h-meta h-meta--after">
         Share of the 14,000+ purchases from my on-camera creatives, Meta Ads, Jan 2025 &ndash; Sep 2026
         (92M+ impressions). Top creatives peaked at 3x the account&rsquo;s average ROAS. Exact revenue
         and ROAS figures available on request.

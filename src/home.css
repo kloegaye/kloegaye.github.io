@@ -693,3 +693,23 @@ a.h-tile:hover .h-media img,
 .h-toast span { color: rgba(255, 255, 255, 0.6); }
 @keyframes h-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
 @media (max-width: 640px) { .h-toast span { display: none; } }
+
+/* ---------- UGC case study: services-style list + window with the ad ---------- */
+.h-win--case .h-win__body { padding: 24px 52px 0; }
+.h-case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: start; }
+.h-case__video .h-tile { margin: 0; }
+.h-case__info { min-width: 0; }
+.h-win__art--irises { background-image: url("/images/ugc-cover.jpg"); background-size: 320%; aspect-ratio: 16 / 9; }
+.h-win__art--irises h3 { white-space: normal; font-size: min(2rem, 11cqi); }
+.h-case__info .h-win__note { margin-top: 10px !important; }
+.h-case__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.h-case__stats > div { padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--h-line); }
+.h-case__stats .h-stat { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+.h-case__stats p { font-size: 13px; color: var(--h-ink-55); margin-top: 2px !important; }
+.h-win__card--stack { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; padding: 16px 18px; }
+.h-case__info .h-win__credit { text-align: left; max-width: none; margin-top: 12px !important; }
+@media (max-width: 640px) {
+  .h-win--case .h-win__body { padding: 16px 16px 0; }
+  .h-case { grid-template-columns: 1fr; }
+  .h-case__video { max-width: 260px; margin: 0 auto; width: 100%; }
+}
