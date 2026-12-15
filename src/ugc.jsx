@@ -272,8 +272,7 @@ function Contact() {
   return (
     <section id="contact" className="h-section h-contact h-contact--irises">
       <div className="h-label">Let&rsquo;s work</div>
-      <h2 className="h-h1 h-h1--contact">Got a product that deserves better UGC?</h2>
-      <p className="h-lede">Send me the brief. I&rsquo;ll come back with hooks, formats and a shoot plan built to convert.</p>
+      <h2 className="h-h1 h-h1--contact">Let&rsquo;s start making content for your brand.</h2>
       <a className="h-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       <div className="h-after"><TextLink href="https://www.linkedin.com/in/kloegaye/" external>LinkedIn</TextLink></div>
     </section>
