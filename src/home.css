@@ -650,3 +650,34 @@ a.h-tile:hover .h-media img,
 .h-cover__em { font-style: italic; color: #f6e36a; }   /* same yellow as the Services panel titles */
 /* Sorts Mill Goudy defaults to old-style figures; keep numbers level */
 .h-stat, .h-win__side, .h-h1, .h-h2, .h-statement { font-variant-numeric: lining-nums; }
+
+/* ---------- UGC page: Irises cover (Van Gogh, 1889) ---------- */
+.h-cover--irises .h-cover__art { object-position: 50% 45%; }
+.h-cover--irises::after {   /* the irises are busier than the sky, so a bit more shade */
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 45%, rgba(14, 24, 60, 0.55), rgba(14, 24, 60, 0.12) 80%),
+    linear-gradient(to bottom, rgba(14, 24, 60, 0.3), transparent 30%, transparent 55%, rgba(14, 24, 60, 0.55));
+}
+.h-cover__lede {
+  max-width: 54ch; margin-top: 22px !important; font-size: 16px; line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 14px rgba(15, 25, 60, 0.5);
+}
+.h-contact--irises::before {
+  background: linear-gradient(150deg, rgba(14, 24, 60, 0.82), rgba(14, 24, 60, 0.55) 70%), url("/images/ugc-cover-small.jpg") 70% 40% / cover;
+}
+.h-table-wrap--card {
+  border: 1px solid rgba(255, 255, 255, 0.8); border-radius: var(--h-r); background: var(--h-card);
+  box-shadow: var(--h-shadow); padding: 4px 24px;
+}
+.h-table-wrap--card .h-table tbody tr:first-child td { border-top: 1px solid var(--h-line); }
+@media (max-width: 640px) {
+  .h-cover__lede { font-size: 15px; }
+  .h-table-wrap--card { padding: 4px 16px; }
+}
+.h-rec__mono {
+  flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: #6f86b8 url("/images/ugc-cover-small.jpg") 60% 20% / 500%; color: #fff;
+  font-family: var(--h-serif); font-size: 15px; letter-spacing: 0.02em; text-shadow: 0 1px 6px rgba(15, 25, 60, 0.6);
+}
+.h-rec__name { font-weight: 400; color: var(--h-ink); }
+.h-table-wrap--card + .h-meta { margin-top: 16px; }

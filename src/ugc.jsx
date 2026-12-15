@@ -14,23 +14,34 @@ import { EMAIL, SectionHead, TextLink, LinkTile, DriveTile, VideoTile, Masonry, 
 
 /* ------------------------------------------------------------------ */
 
+/* Painted cover, same as the homepage's, with Van Gogh's Irises (1889). */
 function Hero() {
   return (
-    <section id="top" className="h-hero">
-      <h1 className="h-h1">Social that actually feels social.</h1>
-      <p className="h-lede h-lede--hero">
-        I&rsquo;m Kloe, a full-service social media manager and on-camera creator. I run your
-        socials end to end: strategy, content calendars, scripting, shooting, editing, posting,
-        community and paid ads. Native-feeling content that grows your audience and drives real purchases.
-      </p>
-      <div className="h-facts">
+    <section id="top" className="h-cover h-cover--irises">
+      <img className="h-cover__art" src="/images/ugc-cover.jpg"
+        srcSet="/images/ugc-cover-small.jpg 800w, /images/ugc-cover.jpg 1200w" sizes="100vw"
+        alt="" fetchpriority="high" />
+      <div className="h-cover__inner">
+        <span className="h-chip h-chip--glass">Social Media Manager &bull; UGC Creator</span>
+        <h1 className="h-h1 h-cover__title">Social that <em className="h-cover__em">actually feels social.</em></h1>
+        <p className="h-cover__lede">
+          I&rsquo;m Kloe, a full-service social media manager and on-camera creator. I run your
+          socials end to end: strategy, content calendars, scripting, shooting, editing, posting,
+          community and paid ads. Native-feeling content that grows your audience and drives real purchases.
+        </p>
+        <div className="h-cover__ctas">
+          <a className="h-pill h-pill--light" href="#reels">See my work</a>
+          <a className="h-pill h-pill--glass" href={`mailto:${EMAIL}?subject=Book%20a%20call`}>Book a call</a>
+        </div>
+      </div>
+      <div className="h-cover__facts">
         <div>
           <div className="h-label">Currently creating for</div>
-          <p>Ling, the language-learning app,{' '}<br />10M+ downloads</p>
+          <p>Ling, the language-learning app, 10M+ downloads</p>
         </div>
         <div>
           <div className="h-label">Based in</div>
-          <p>Chiang Mai, Thailand,{' '}<br />working remotely</p>
+          <p>Chiang Mai, Thailand, working remotely</p>
         </div>
         <div>
           <div className="h-label">Open to</div>
@@ -88,7 +99,7 @@ function CaseStudy() {
     <section className="h-section">
       <SectionHead label="Case study · Ling · Meta Ads 2025–26" title="One hook, tested to scale"
         lede="The “native speaker reacts to your accent” hook became one of the account’s top earners. I cut it across 8+ languages and ad angles, then let spend follow the winners: the Native Thai cuts alone drove 4,400+ purchases." />
-      <div className="h-table-wrap">
+      <div className="h-table-wrap h-table-wrap--card">
         <table className="h-table">
           <thead>
             <tr><th>Creative concept</th><th>Share of purchases</th><th>Purchases</th></tr>
@@ -177,30 +188,52 @@ function About() {
   );
 }
 
+const RECS = [
+  {
+    name: 'Math Saliva', img: null,
+    role: 'Studiolo Books · UGC client',
+    quote: <>Kloe is unlike any other UGC creator. She&rsquo;s efficient and creative, but she&rsquo;s also a
+      sensitive poet, a woman of passion and principles who knows how to bring her ideas to life. I love her
+      poetry and the way she puts so much of herself into everything she does, without ever compromising her
+      values. Working with her is like discovering yourself all over again.</>,
+  },
+  {
+    name: 'Shay Davidovich', href: 'https://www.linkedin.com/in/shaydavidovich87/', img: '/images/shay-davidovich.jpg',
+    role: 'Managed Kloe at the ICRC · Strategic Communications Specialist',
+    quote: <>One of the most creative individuals I&rsquo;ve ever collaborated with. Her ability
+      to generate fresh and compelling content ideas is truly exceptional&hellip; Kloe not only stays on
+      top of things but excels, showcasing an impressive ability to swiftly conceive and execute ideas
+      with efficiency.</>,
+  },
+];
+
 function Testimonial() {
   return (
     <section className="h-section h-section--tight">
       <div className="h-label">Kind words</div>
-      <figure className="h-rec h-rec--single">
-        <blockquote>&ldquo;One of the most creative individuals I&rsquo;ve ever collaborated with. Her ability
-          to generate fresh and compelling content ideas is truly exceptional&hellip; Kloe not only stays on
-          top of things but excels, showcasing an impressive ability to swiftly conceive and execute ideas
-          with efficiency.&rdquo;</blockquote>
-        <figcaption>
-          <img src="/images/shay-davidovich.jpg" alt="" loading="lazy" />
-          <span>
-            <a href="https://www.linkedin.com/in/shaydavidovich87/" target="_blank" rel="noopener noreferrer">Shay Davidovich</a>
-            <small>Managed Kloe at the ICRC · Strategic Communications Specialist</small>
-          </span>
-        </figcaption>
-      </figure>
+      <div className="h-grid h-grid--2 h-recs">
+        {RECS.map((r) => (
+          <figure key={r.name} className="h-rec">
+            <blockquote>&ldquo;{r.quote}&rdquo;</blockquote>
+            <figcaption>
+              {r.img
+                ? <img src={r.img} alt="" loading="lazy" />
+                : <span className="h-rec__mono" aria-hidden="true">{r.name.split(' ').map((w) => w[0]).join('')}</span>}
+              <span>
+                {r.href ? <a href={r.href} target="_blank" rel="noopener noreferrer">{r.name}</a> : <b className="h-rec__name">{r.name}</b>}
+                <small>{r.role}</small>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }
 
 function Contact() {
   return (
-    <section id="contact" className="h-section h-contact">
+    <section id="contact" className="h-section h-contact h-contact--irises">
       <div className="h-label">Let&rsquo;s work</div>
       <h2 className="h-h1 h-h1--contact">Got a product that deserves better UGC?</h2>
       <p className="h-lede">Send me the brief. I&rsquo;ll come back with hooks, formats and a shoot plan built to convert.</p>
@@ -214,8 +247,8 @@ function UGC() {
   return (
     <div className="h-page">
       <Nav page="/ugc.html" />
+      <Hero />
       <main className="h-main">
-        <Hero />
         <Reels />
         <Results />
         <CaseStudy />
