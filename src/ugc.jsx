@@ -159,11 +159,6 @@ function CaseStudy() {
         </ol>
         <div className="h-svc__stage"><CasePanel key={open} c={CASES[open]} i={open} /></div>
       </div>
-      <p className="h-meta h-meta--after">
-        Share of the 14,000+ purchases from my on-camera creatives, Meta Ads, Jan 2025 &ndash; Sep 2026
-        (92M+ impressions). Top creatives peaked at 3x the account&rsquo;s average ROAS. Exact revenue
-        and ROAS figures available on request.
-      </p>
     </section>
   );
 }
